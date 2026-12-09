@@ -1,4 +1,4 @@
-# LLM Inference Serving: Latency, Memory, Quality and Cost Trade-offs
+# LLM Inference Serving- Cost Latency Optimization
 
 An empirical study of three common serving optimizations for open LLMs (weight
 quantization, semantic response caching, and model-size selection), measured
@@ -21,9 +21,7 @@ already fit, it trades latency for memory.
 **Reference point:** the benchmarks compare standard HuggingFace Transformers
 at its default dtype (FP32) with bitsandbytes INT8. The 30× improvement for the
 7B model compares CPU offload (baseline, model didn't fit) with GPU execution
-(quantized, model fits). Full tables are under
-[Earlier GPU runs](#earlier-gpu-runs-four-models-on-a-laptop-rtx-3080-nov-2024).
-
+(quantized, model fits).
 ## Abstract
 
 Serving an LLM means picking a point in a space of conflicting objectives. We
@@ -62,7 +60,7 @@ GPU. Main findings:
    with hit rates below 50% the cache improves mean latency and throughput, not
    p50 or p99.
 
-📄 **Poster:** [`report.pdf`](report.pdf), a one-page summary of the study (48×36 in), built from the result files by `analysis/make_poster.py`.
+📄 **Poster:** [`report.pdf`](report.pdf), a one-page summary of the study (48×36 in).
 
 ## Results at a glance
 
@@ -424,78 +422,3 @@ Absolute dollar values would be several times lower with continuous batching.
    and measure p99 under bursty load against replica cost.
 7. **Repeated runs.** Re-run E4 with per-request logging and several seeds, so its p99 is
    measured rather than estimated and differences come with confidence intervals.
-
-## Reproducing
-
-```bash
-python3.11 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt        # + requirements-gpu.txt on Linux/NVIDIA for bitsandbytes and vLLM
-
-python analysis/prepare_data.py        # QQP pairs + load-test workload into data/
-
-# E1: tail latency (~15 min on an M5 Pro): server per cell, results in Results/raw/load_*.json
-./scripts/run_load_study.sh            # MODEL=..., THRESHOLD=0.90, CONCURRENCY="1 4 8"
-python analysis/latency_distributions.py
-
-python analysis/quantization_tradeoff.py   # E2 (~10 min)
-python analysis/cache_sensitivity.py       # E3 (~1 min)
-python analysis/pareto_scaling.py          # E4 (reads Results/multi_model_comparison_report.txt)
-
-jupyter nbconvert --to notebook --execute --inplace analysis/inference_tradeoff_study.ipynb
-python analysis/make_poster.py             # report.pdf
-pytest
-```
-
-GPU benchmarks (the E4 data source), from the repo root:
-
-```bash
-python -m benchmarks.run_baseline  --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/baseline.json --dtype fp16
-python -m benchmarks.run_quantized --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/quantized.json --bnb-int8
-./scripts/run_multi_model_bench.sh && python Results/generate_multi_model_report.py
-```
-
-Serving:
-
-```bash
-# local
-MODEL_NAME=facebook/opt-350m QUANTIZE=int8 SEMANTIC_CACHE_THRESHOLD=0.96 uvicorn serving.app:app --port 8000
-curl -s localhost:8000/generate -H 'content-type: application/json' -d '{"prompt": "How do I learn Python?", "max_new_tokens": 32}'
-
-# Docker (CPU image)
-docker compose up --build
-QUANTIZE=int8 SEMANTIC_CACHE_THRESHOLD=0.96 docker compose up
-
-# Kubernetes
-kubectl apply -f kubernetes/
-```
-
-## Repository layout
-
-```text
-analysis/     the four analysis scripts, data prep, poster builder, the notebook, tests
-report.pdf    one-page research poster of the study
-benchmarks/   GPU benchmark runners, CPU model loader, async load tester
-serving/      FastAPI model server used for the measurements
-engine/       semantic cache, vLLM server + exact-match cache + metrics (GPU path)
-dashboard/    cost-per-token calculator
-kubernetes/   Deployment, Service, HPA
-grafana/      Prometheus config and dashboards (for engine/serving/api.py)
-scripts/      benchmark and load-study drivers
-Results/      reports, raw per-request data (raw/), figures (figures/)
-data/         prompt set; QQP-derived files are rebuilt by prepare_data.py
-docs/         Linux, Docker and multi-model setup notes
-```
-
-## Limitations
-
-- E1–E3 ran on CPU, not a GPU server. The queueing and caching effects carry
-  over; absolute latencies and the INT8 speed result do not. INT8 dynamic
-  quantization on CPU and bitsandbytes INT8 on GPU are different kernels.
-- E4 has one run of 5 prompts per configuration and no per-request data, so its
-  p99 values are model-based estimates.
-- Fidelity is measured against the FP32 model, not against human references.
-  OPT base models give low-quality answers either way.
-- QQP pairs are judged one-to-one. A live cache compares each query with every
-  stored entry, which raises the chance of a false hit as the cache grows.
-- The server has no batching. vLLM-style continuous batching would change the
-  latency-vs-load curve a lot and is the natural next comparison.
