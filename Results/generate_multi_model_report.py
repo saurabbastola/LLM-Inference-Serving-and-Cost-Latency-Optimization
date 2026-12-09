@@ -252,9 +252,7 @@ def generate_report(results):
     output.append("- Quantized: Same framework with INT8 quantization via bitsandbytes")
     output.append("- The 30x improvement for 7B model compares CPU offload (baseline, model didn't fit)")
     output.append("  vs GPU execution (quantized, model fits)")
-    output.append("- Real value: Enables standard 10GB GPUs instead of requiring expensive 40GB+ GPUs")
-    output.append("- Target market: Mid-market companies, not large AI companies (xAI, OpenAI)")
-    output.append("- See BENCHMARK_METHODOLOGY.md and VALUE_PROPOSITION_CLARIFICATION.md for details")
+    output.append("- See the Methodology section of README.md")
     
     return "\n".join(output)
 

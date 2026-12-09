@@ -156,7 +156,7 @@ def generate_report(results):
     output.append("Project: LLM Inference, Serving, and Cost/Latency Optimization")
     output.append("")
     output.append("METHODOLOGY: Baseline uses standard HuggingFace Transformers (FP16).")
-    output.append("See BENCHMARK_METHODOLOGY.md for detailed methodology and reference points.")
+    output.append("See the Methodology section of README.md.")
     
     return "\n".join(output)
 

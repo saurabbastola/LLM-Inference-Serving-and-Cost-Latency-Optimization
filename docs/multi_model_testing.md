@@ -2,7 +2,7 @@
 
 ## Overview
 
-Test multiple models to demonstrate how quantization benefits scale with model size. This is essential for proving the platform's value across different use cases.
+Test multiple models to demonstrate how quantization benefits scale with model size.
 
 ## Quick Start
 
@@ -121,7 +121,7 @@ out/
 
 1. **Review Results**: Check `Results/multi_model_comparison_report.txt`
 2. **Analyze Trends**: How do benefits scale with model size?
-3. **Update Documentation**: Add findings to `Results/findings_summary.md`
+3. **Update Documentation**: Add findings to the Results section of `README.md`
 4. **Plan Productization**: Use data to guide mid-term phase
 
 ---
