@@ -98,21 +98,16 @@ def load_model(
 	elif dtype == "bf16":
 		model_kwargs["torch_dtype"] = getattr(torch, "bfloat16", None) if torch else None
 
-	# Quantization toggles
-	if load_in_8bit:
-		model_kwargs["load_in_8bit"] = True
-	if load_in_4bit:
-		model_kwargs["load_in_4bit"] = True
+	# bitsandbytes needs CUDA; passing the flags bare is deprecated in transformers.
+	if load_in_8bit or load_in_4bit:
+		from transformers import BitsAndBytesConfig
 
-	try:
-		model = AutoModelForCausalLM.from_pretrained(model_name, **model_kwargs)
-	except Exception:
-		# Fallback: try strictly on CPU without offloading
-		model = AutoModelForCausalLM.from_pretrained(
-			model_name,
-			device_map="cpu",
-			low_cpu_mem_usage=True,
+		model_kwargs["quantization_config"] = BitsAndBytesConfig(
+			load_in_8bit=load_in_8bit, load_in_4bit=load_in_4bit
 		)
+
+	# No silent CPU fallback: a failed quantized load must not be reported as a quantized run.
+	model = AutoModelForCausalLM.from_pretrained(model_name, **model_kwargs)
 
 	text_gen = pipeline(
 		task="text-generation",

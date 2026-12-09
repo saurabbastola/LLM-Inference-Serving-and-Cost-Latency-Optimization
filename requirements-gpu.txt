@@ -1,0 +1,4 @@
+# Linux + NVIDIA only (bitsandbytes INT8/4-bit and the vLLM server in engine/serving/api.py)
+-r requirements.txt
+bitsandbytes>=0.43
+vllm>=0.5

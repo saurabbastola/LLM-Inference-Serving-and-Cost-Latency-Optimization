@@ -135,7 +135,8 @@ def generate_report(results):
             output.append(f"📊 Throughput Impact: {tps_diff:+.1f}% ({tps_base:.2f} → {tps_quant:.2f} tokens/s)")
     
     output.append("")
-    output.append(f"✅ Best Performance: Baseline (GPU) - {baseline.get('avg_throughput_tps', 0):.2f} tokens/sec")
+    if baseline:
+        output.append(f"✅ Best Performance: Baseline (GPU) - {baseline.get('avg_throughput_tps', 0):.2f} tokens/sec")
     if quantized:
         output.append(f"✅ Best Memory Efficiency: Quantized (8-bit) - {quantized.get('gpu_memory_mb', 0):.1f}MB")
     
