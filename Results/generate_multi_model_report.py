@@ -248,7 +248,7 @@ def generate_report(results):
     output.append("Project: LLM Inference, Serving, and Cost/Latency Optimization")
     output.append("")
     output.append("IMPORTANT METHODOLOGY NOTES:")
-    output.append("- Baseline: Standard HuggingFace Transformers (FP16), no advanced optimizations")
+    output.append("- Baseline: Standard HuggingFace Transformers, default dtype (FP32, ~3.8 bytes/param measured), no advanced optimizations")
     output.append("- Quantized: Same framework with INT8 quantization via bitsandbytes")
     output.append("- The 30x improvement for 7B model compares CPU offload (baseline, model didn't fit)")
     output.append("  vs GPU execution (quantized, model fits)")

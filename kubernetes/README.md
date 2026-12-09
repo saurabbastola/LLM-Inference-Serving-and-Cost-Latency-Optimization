@@ -62,9 +62,9 @@ curl http://localhost:8000/health
 
 Edit `deployment.yaml` to change:
 
-- `MODEL_NAME`: HuggingFace model to load
-- `GPU_INSTANCE_TYPE`: GPU type for cost calculation
-- `REDIS_URL`: Redis connection (if using Redis)
+- `MODEL_NAME`: HuggingFace model to load (keep FP32 size under the memory limit)
+- `QUANTIZE`: `none` or `int8`
+- `SEMANTIC_CACHE_THRESHOLD`: cosine threshold for the semantic cache, empty to disable
 
 ### Resource Limits
 

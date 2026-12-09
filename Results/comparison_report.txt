@@ -39,7 +39,7 @@ KEY INSIGHTS:
 RECOMMENDATIONS:
 ================================================================================
 
-1. For opt-1.3b on RTX 3080: Use baseline (FP16) - fastest performance
+1. For opt-1.3b on RTX 3080: Use baseline (FP32) - fastest performance
 2. For larger models (7B+): Quantization will show more benefits
 3. For production: Use caching for repeated queries
 4. For cost optimization: Quantization helps when running multiple models

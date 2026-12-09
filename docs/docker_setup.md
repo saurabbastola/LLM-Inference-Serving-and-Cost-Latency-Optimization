@@ -10,8 +10,8 @@ docker build -t llm-inference-api .
 
 # Run the container
 docker run -p 8000:8000 \
-  -e MODEL_NAME=facebook/opt-1.3b \
-  -e GPU_INSTANCE_TYPE=rtx_3080 \
+  -e MODEL_NAME=facebook/opt-350m \
+  -e QUANTIZE=int8 \
   llm-inference-api
 ```
 
@@ -38,9 +38,9 @@ docker-compose down
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `MODEL_NAME` | `facebook/opt-1.3b` | HuggingFace model to load |
-| `GPU_INSTANCE_TYPE` | `rtx_3080` | GPU type for cost calculation |
-| `REDIS_URL` | (none) | Redis connection URL (e.g., `redis://redis:6379`) |
+| `MODEL_NAME` | `facebook/opt-350m` | HuggingFace model to load |
+| `QUANTIZE` | `none` | `int8` for dynamic INT8 quantization on CPU |
+| `SEMANTIC_CACHE_THRESHOLD` | (none) | cosine threshold, e.g. `0.9`; unset disables the cache |
 
 ## Testing
 
@@ -109,7 +109,7 @@ curl http://localhost:8000/dashboard
 ### Models Not Loading
 - Verify `MODEL_NAME` is correct
 - Check internet connection (for downloading models)
-- Mount HuggingFace cache: `-v ~/.cache/huggingface:/root/.cache/huggingface`
+- Mount HuggingFace cache: `-v ~/.cache/huggingface:/home/appuser/.cache/huggingface`
 
 ### Metrics Not Working
 - Verify `/metrics` endpoint: `curl http://localhost:8000/metrics`

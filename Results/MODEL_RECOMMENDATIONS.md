@@ -6,11 +6,12 @@ This guide recommends models to test for comprehensive benchmarking, organized b
 
 ## GPU Memory Considerations
 
-**Your Hardware**: NVIDIA RTX 3080 (~10GB VRAM)
+**Hardware used**: laptop NVIDIA RTX 3080 (16 GB; the measured 10.6 GiB peak for FP32 opt-2.7b rules out the 10 GB desktop card)
 
-**Memory Budget**:
-- Baseline (FP16): ~2x model size
-- Quantized (INT8): ~1x model size
+**Memory Budget** (measured fits, see `analysis/pareto_scaling.py`):
+- Baseline (no `--dtype`, loads FP32): ~3.8 bytes per parameter
+- Quantized (INT8): ~1.1 bytes per parameter
+- Pass `--dtype fp16` to get a real FP16 baseline (~2 bytes per parameter)
 - Leave ~1-2GB for system overhead
 
 **Recommended Model Sizes**:

@@ -26,9 +26,11 @@ spec:
           protocol: TCP
         env:
         - name: MODEL_NAME
-          value: "facebook/opt-1.3b"
-        - name: GPU_INSTANCE_TYPE
-          value: "rtx_3080"
+          value: "facebook/opt-350m"  # FP32 ~1.3 GB; opt-1.3b needs ~5.2 GB, above the 4Gi limit below
+        - name: QUANTIZE
+          value: "none"
+        - name: SEMANTIC_CACHE_THRESHOLD
+          value: ""
         - name: PYTHONPATH
           value: "/app"
         - name: PYTHONUNBUFFERED
@@ -44,7 +46,7 @@ spec:
           httpGet:
             path: /health
             port: 8000
-          initialDelaySeconds: 30
+          initialDelaySeconds: 120
           periodSeconds: 10
           timeoutSeconds: 5
           failureThreshold: 3
@@ -58,7 +60,7 @@ spec:
           failureThreshold: 3
         volumeMounts:
         - name: model-cache
-          mountPath: /root/.cache/huggingface
+          mountPath: /home/appuser/.cache/huggingface
       volumes:
       - name: model-cache
         emptyDir: {}
