@@ -94,9 +94,9 @@ def load_model(
 		os.makedirs(offload_folder, exist_ok=True)
 		model_kwargs["offload_folder"] = offload_folder
 	if dtype == "fp16":
-		model_kwargs["torch_dtype"] = getattr(torch, "float16", None) if torch else None
+		model_kwargs["dtype"] = getattr(torch, "float16", None) if torch else None
 	elif dtype == "bf16":
-		model_kwargs["torch_dtype"] = getattr(torch, "bfloat16", None) if torch else None
+		model_kwargs["dtype"] = getattr(torch, "bfloat16", None) if torch else None
 
 	# bitsandbytes needs CUDA; passing the flags bare is deprecated in transformers.
 	if load_in_8bit or load_in_4bit:
@@ -116,6 +116,30 @@ def load_model(
 		return_full_text=False,
 	)
 	return text_gen, tokenizer
+
+
+def load_cpu_model(model_name: str, quantize: str = "none"):
+	"""FP32 model on CPU, optionally with INT8 dynamic quantization of every nn.Linear.
+
+	This is the INT8 path for machines without CUDA (bitsandbytes needs CUDA).
+	"""
+	model = AutoModelForCausalLM.from_pretrained(model_name, dtype=torch.float32).eval()
+	if quantize == "int8":
+		# shortcut: torch.ao eager quantization is deprecated in favour of torchao; still works in torch 2.15.
+		torch.backends.quantized.engine = "qnnpack" if "qnnpack" in torch.backends.quantized.supported_engines else "fbgemm"
+		model = torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+	elif quantize != "none":
+		raise ValueError(f"unknown quantize mode: {quantize}")
+	return model, AutoTokenizer.from_pretrained(model_name)
+
+
+def weight_bytes(model) -> int:
+	"""Serialized state_dict size; counts packed INT8 weights correctly, unlike summing parameters."""
+	import io
+
+	buf = io.BytesIO()
+	torch.save(model.state_dict(), buf)
+	return buf.tell()
 
 
 def init_redis(url: Optional[str]) -> Optional["redis.Redis"]:

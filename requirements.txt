@@ -1,6 +1,6 @@
 # Benchmarks + model server
 torch>=2.2
-transformers>=4.44
+transformers>=4.56
 accelerate>=0.33
 fastapi>=0.111
 uvicorn[standard]>=0.30

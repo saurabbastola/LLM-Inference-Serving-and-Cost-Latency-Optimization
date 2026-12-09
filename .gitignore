@@ -49,3 +49,7 @@ out/
 .env
 .env.local
 
+
+# Built by analysis/prepare_data.py from GLUE QQP
+data/qqp_pairs.jsonl
+data/workload.jsonl
