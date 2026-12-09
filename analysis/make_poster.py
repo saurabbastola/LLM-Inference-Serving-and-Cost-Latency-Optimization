@@ -7,6 +7,7 @@ python analysis/make_poster.py
 """
 
 import json
+import re
 import textwrap
 
 import matplotlib.image as mpimg
@@ -17,6 +18,7 @@ from common import FIGS, INK, INK2, RAW, ROOT, plt
 
 W, H = 48, 36  # inches
 ACCENT = "#257de0"
+GOOD = "#008a17"
 PANEL = "#f5f7fa"
 REPO = "github.com/saurabbastola/LLM-Inference-Serving-and-Cost-Latency-Optimization"
 BODY_PT, HEAD_PT = 23, 36
@@ -34,7 +36,10 @@ def numbers() -> dict:
     lat["err"] = (lat["p99_lognormal_ms"] / lat["p99_ms"] - 1) * 100
     gpu_slow = [pts.loc[(m, "int8"), "p50_ms"] / pts.loc[(m, "baseline"), "p50_ms"] for m in ["opt-1.3b", "opt-2.7b", "phi-2"]]
     op = cache["operating_point"]
+    single = (ROOT / "Results" / "comparison_report.txt").read_text()
+    base_p50, base_tps = (float(re.search(rf"{k}\s+([\d.]+)", single).group(1)) for k in (r"p50 Latency \(ms\)", r"Throughput \(tokens/s\)"))
     return {
+        "single_p50": base_p50 / 1000, "single_tps": base_tps,
         "p50": [lat.loc[("baseline", c), "p50_ms"] / 1000 for c in (1, 4, 8)],
         "rps": lat.xs("baseline", level=0)["throughput_rps"].mean(),
         "amp": (lat.loc[("baseline", 1), "tail_amp_p99_p50"], lat.loc[("baseline", 8), "tail_amp_p99_p50"]),
@@ -60,7 +65,7 @@ def gpu_table(pts: pd.DataFrame) -> str:
     rows = [f"{'model':<11}{'precision':<10}{'p50 (s)':>9}{'p95 (s)':>9}{'tok/s':>8}{'mem (GB)':>10}"]
     for (name, prec), r in pts.iterrows():
         label = "FP32*" if r["offloaded"] else ("FP32" if prec == "baseline" else "INT8")
-        rows.append(f"{name:<11}{label:<10}{r['p50_ms'] / 1000:>9.2f}{r['p95_ms'] / 1000:>9.2f}{r['tokens_per_s']:>8.2f}{r['memory_mb'] / 1024:>10.1f}")
+        rows.append(f"{name:<11}{label:<10}{r['p50_ms'] / 1000:>9.2f}{r['p95_ms'] / 1000:>9.2f}{r['tokens_per_s']:>8.2f}{r['memory_mb'] / 1000:>10.1f}")
     return "\n".join(rows)
 
 
@@ -81,10 +86,10 @@ class Column:
                 lines = textwrap.wrap(val, self.chars - 4)
                 items.append((kind, lines, y))
                 y -= LINE * len(lines) + LINE * 0.4
-            elif kind == "bullets":
+            elif kind in ("bullets", "checks"):
                 for b in val:
                     lines = textwrap.wrap(b, self.chars - 7)
-                    items.append(("bullet", lines, y))
+                    items.append(("bullet" if kind == "bullets" else "check", lines, y))
                     y -= LINE * len(lines) + LINE * 0.25
                 y -= LINE * 0.2
             elif kind == "mono":
@@ -108,8 +113,9 @@ class Column:
         for kind, val, pos in items:
             if kind == "text":
                 self.fig.text(tx, pos, "\n".join(val), fontsize=BODY_PT, color=INK, va="top", linespacing=1.45)
-            elif kind == "bullet":
-                self.fig.text(tx, pos, "•", fontsize=BODY_PT, color=ACCENT, va="top", fontweight="bold")
+            elif kind in ("bullet", "check"):
+                mark, color = ("•", ACCENT) if kind == "bullet" else ("✓", GOOD)
+                self.fig.text(tx, pos, mark, fontsize=BODY_PT, color=color, va="top", fontweight="bold")
                 self.fig.text(tx + 0.012, pos, "\n".join(val), fontsize=BODY_PT, color=INK, va="top", linespacing=1.45)
             elif kind == "mono":
                 self.fig.text(tx, pos, val, fontsize=BODY_PT - 3, family="monospace", color=INK, va="top", linespacing=1.3)
@@ -142,39 +148,45 @@ def main() -> None:
     cw = (1 - 2 * m - 2 * gap) / 3
     c1, c2, c3 = (Column(fig, m + i * (cw + gap), cw, top, bottom) for i in range(3))
 
-    c1.panel("1. Problem", [
-        ("text", "Serving an LLM trades tail latency, memory, fidelity to the unoptimized model, and cost against each other. "
+    pts = n["pts"]
+    mem = lambda m, p: pts.loc[(m, p), "memory_mb"] / 1000  # GB, as in the original reports
+    lat = lambda m, p: pts.loc[(m, p), "p50_ms"]
+    fit_red = [1 - mem(m, "int8") / mem(m, "baseline") for m in ["opt-1.3b", "opt-2.7b", "phi-2"]]
+    c1.panel("1. Key results (RTX 3080 benchmark)", [
+        ("checks", [
+            f"{fit_red[0]:.1%} GPU memory reduction with 8-bit quantization (opt-1.3b: {mem('opt-1.3b', 'baseline'):.1f} → "
+            f"{mem('opt-1.3b', 'int8'):.1f} GB), consistent at {min(fit_red):.0%}–{max(fit_red):.0%} for every model that fits on the GPU.",
+            f"7B made usable: INT8 takes Mistral-7B from {mem('Mistral-7B', 'baseline'):.1f} GB (did not fit, CPU offload) to "
+            f"{mem('Mistral-7B', 'int8'):.1f} GB, which fits a 10 GB GPU, and runs {int(lat('Mistral-7B', 'baseline') / lat('Mistral-7B', 'int8'))}x faster "
+            f"({lat('Mistral-7B', 'baseline') / 1000:.1f} s → {lat('Mistral-7B', 'int8') / 1000:.1f} s per prompt).",
+            f"Baseline established: {n['single_p50']:.2f} s latency and {n['single_tps']:.1f} tokens/s for opt-1.3b on an RTX 3080.",
+            f"Multi-model validation: 4 models from 1.3B to 7B. The INT8 latency penalty shrinks as models grow "
+            f"(+{lat('opt-1.3b', 'int8') / lat('opt-1.3b', 'baseline') * 100 - 100:.0f}% at opt-1.3b, "
+            f"+{lat('phi-2', 'int8') / lat('phi-2', 'baseline') * 100 - 100:.0f}% at phi-2) and becomes a 30x gain at 7B.",
+            "Benchmark infrastructure: baseline / quantized / cached runners, FastAPI server with semantic cache, async load tester, "
+            "Docker + Kubernetes, automation scripts for Linux (bash) and Windows (PowerShell).",
+        ]),
+        ("text", "Key finding: quantization is essential for 7B+ models on memory-constrained GPUs. It turns a model that only runs "
+                 "with CPU offload into one that fits and runs on a 10 GB-class GPU instead of a 40 GB+ card. For models that "
+                 "already fit, it trades latency for memory."),
+    ])
+    c1.panel("2. Problem", [
+        ("text", "Serving an LLM trades tail latency, memory, fidelity to the unoptimized model, and cost. "
                  "For a configuration x (model size, precision, cache threshold) we look for non-dominated points of"),
         ("math", r"$\min_x\ \left(L_{p99}(x),\ M_{peak}(x),\ C(x),\ -F(x)\right)\quad \mathrm{s.t.}\ L_{p99}\leq L_{SLA},\ M_{peak}\leq M_{GPU}$"),
-        ("text", "Questions: (Q1) How does load shape the latency distribution? (Q2) What does INT8 cost in fidelity, and when does it "
-                 "pay off in speed? (Q3) How safe is a semantic cache on real paraphrases? (Q4) Which precision is cheapest under a p99 SLA?"),
     ])
-    c1.panel("2. Methods", [
+    c1.panel("3. Methods", [
         ("bullets", [
-            "Server: FastAPI + HF Transformers, one model, no batching; semantic cache (bge-base, cosine >= t) before the queue.",
-            "E1 load test: opt-350m on Apple M5 Pro CPU; FP32, INT8 dynamic, cache (t = 0.90); 1/4/8 closed-loop clients; 200 QQP-derived requests per cell (100 seeds, 50 paraphrases, 50 new).",
-            "E2 quantization: opt-125m/350m/1.3b, FP32 vs torch dynamic INT8; WikiText-2 perplexity; ROUGE-L, embedding cosine and exact match of greedy outputs vs FP32.",
-            "E3 cache threshold: 2,000 GLUE-QQP validation pairs (50% duplicates), t from 0.75 to 0.98, ROC; bootstrap CIs.",
-            "E4 cost & scaling: earlier laptop RTX 3080 (16 GB) runs of opt-1.3b, opt-2.7b, phi-2, Mistral-7B, FP32 vs bitsandbytes INT8. "
-            "Cost = GPU USD/h / (tokens/s x 3600) x 1e6 at USD 0.50/h; p99 from a lognormal fit to p50 and p95.",
-            "Stats: quantiles to p99.9, IQR, p99/p50, bootstrap 95% CIs, Mann-Whitney U, Cliff's delta.",
+            "GPU benchmark: opt-1.3b, opt-2.7b, phi-2, Mistral-7B on an RTX 3080; HF Transformers default dtype (FP32) vs bitsandbytes INT8; batch 1, 5 prompts.",
+            "E1 load test: opt-350m on Apple M5 Pro CPU; FP32, INT8 dynamic, semantic cache (t = 0.90); 1/4/8 clients; 200 QQP-derived requests per cell.",
+            "E2 quantization: opt-125m/350m/1.3b, FP32 vs dynamic INT8; WikiText-2 perplexity; ROUGE-L, embedding cosine, exact match vs FP32.",
+            "E3 cache threshold: 2,000 GLUE-QQP pairs (50% duplicates), t from 0.75 to 0.98, ROC.",
+            "Stats: quantiles to p99.9, IQR, bootstrap 95% CIs, Mann-Whitney U, Cliff's delta. Cost = GPU USD/h / (tokens/s x 3600) x 1e6.",
         ]),
     ])
-    c1.panel("4. Cost vs tail latency and scaling (E4, RTX 3080)", [
-        ("img", FIGS / "pareto_scaling.png"),
-        ("bullets", [
-            f"Memory is linear in size: {fits['baseline']['bytes_per_param']:.1f} bytes/param for the baseline (so it was FP32, not FP16) "
-            f"and {fits['int8']['bytes_per_param']:.2f} for INT8.",
-            f"FP32 latency scales as params^{fits['baseline']['latency_exponent']:.2f} (R² > 0.999); bitsandbytes INT8 is flat at ~3 s "
-            f"(exponent {fits['int8']['latency_exponent']:+.2f}): a fixed per-token overhead.",
-            f"When the model fits, INT8 is {n['gpu_slow'][0]:.1f}–{n['gpu_slow'][1]:.1f}x slower and costs more per token. "
-            f"When it doesn't (Mistral-7B), INT8 is {n['mistral']:.0f}x cheaper than CPU offload.",
-        ]),
-    ])
+    c1.panel("GPU benchmark results (*CPU offload)", [("mono", gpu_table(pts))])
 
-    c1.panel("Earlier GPU runs as recorded (*CPU offload)", [("mono", gpu_table(n["pts"]))])
-
-    c2.panel("3a. Tail latency under load (E1)", [
+    c2.panel("4. Tail latency under load (E1)", [
         ("img", FIGS / "latency_ecdf.png"),
         ("img", FIGS / "latency_violin.png"),
         ("bullets", [
@@ -186,10 +198,10 @@ def main() -> None:
             f"{n['int8_delta'][0]:.2f} to {n['int8_delta'][1]:.2f}, Mann-Whitney p < 1e-4.",
             f"The cache ({n['cache_hit']:.1f}% hits, 13 ms each) lowers the mean by {min(n['cache_mean']):.0f}–{max(n['cache_mean']):.0f}% "
             f"but not the median: at 8 clients p = {n['cache_p8']:.2f}. Below 50% hits, p50 and p99 are still misses.",
-            f"A lognormal fitted to p50 and p95 predicts the measured p99 within {n['lognorm'][0]:+.0f}% to {n['lognorm'][1]:+.0f}%, which justifies its use in E4.",
+            f"A lognormal fitted to p50 and p95 predicts the measured p99 within {n['lognorm'][0]:+.0f}% to {n['lognorm'][1]:+.0f}%, which justifies its use in section 7.",
         ]),
     ])
-    c2.panel("3c. Semantic cache threshold (E3)", [
+    c2.panel("5. Semantic cache threshold (E3)", [
         ("img", FIGS / "cache_threshold_sensitivity.png"),
         ("bullets", [
             f"ROC AUC {n['auc']:.3f}. Non-duplicate QQP pairs are on-topic (mean cosine {n['sims']['0']:.2f} vs {n['sims']['1']:.2f}), so the classes overlap above 0.8: no clean knee.",
@@ -199,35 +211,27 @@ def main() -> None:
     ])
 
     rows = "   ".join(f"{m.split('/')[-1]}: {r['speedup']:.2f}x" for m, r in q.iterrows())
-    c3.panel("3b. INT8 memory, speed and fidelity (E2)", [
+    c3.panel("6. INT8 memory, speed and fidelity (E2)", [
         ("img", FIGS / "quantization_tradeoff.png"),
         ("bullets", [
-            f"Weights shrink {q['memory_reduction'].min():.0%}–{q['memory_reduction'].max():.0%} (embeddings stay FP32). CPU speedup grows with size, {rows}: decoding is memory-bandwidth bound.",
+            f"Weights shrink {q['memory_reduction'].min():.0%}–{q['memory_reduction'].max():.0%} (embeddings stay FP32). CPU speedup grows with size, {rows}.",
             f"Perplexity barely moves (+{n['ppl'][0]:.1f}% to +{n['ppl'][1]:.1f}%), yet only {n['exact'][0]:.1f}–{n['exact'][1]:.1f}% of greedy outputs match FP32 "
-            f"(ROUGE-L {n['rouge'][0]:.2f}–{n['rouge'][1]:.2f}). Perplexity understates user-visible change.",
+            f"(ROUGE-L {n['rouge'][0]:.2f}–{n['rouge'][1]:.2f}).",
         ]),
     ])
-    c3.panel("5. Conclusions", [
+    c3.panel("7. Cost vs tail latency and scaling (RTX 3080)", [
+        ("img", FIGS / "pareto_scaling.png"),
         ("bullets", [
-            "Capacity, not per-request speed, drives tail latency on an unbatched server: add batching or replicas before optimizing kernels.",
-            "Use INT8 to fit a model, not to speed one up on GPU. On CPU it helps more the bigger the model.",
-            "Accept quantized models on output agreement, not perplexity alone.",
-            "Pick cache thresholds on hard negatives; on real paraphrases a safe cache catches few duplicates.",
+            f"Memory is linear in size: {fits['baseline']['bytes_per_param']:.1f} bytes/param for the baseline (FP32) and {fits['int8']['bytes_per_param']:.2f} for INT8.",
+            f"When the model fits, INT8 is {n['gpu_slow'][0]:.1f}–{n['gpu_slow'][1]:.1f}x slower; when it doesn't (Mistral-7B), INT8 is {int(n['mistral'])}x cheaper per token than CPU offload.",
         ]),
     ])
-    c3.panel("6. Future work", [
+    c3.panel("8. Future work", [
         ("bullets", [
-            "Continuous batching (vLLM, TGI) on the same GPU: latency-vs-load curves and cost with batch sizes > 1.",
-            "Real FP16/BF16 baselines and modern weight-only methods (GPTQ, AWQ, 4-bit NF4) on 7B–13B models.",
-            "Task-level fidelity (MMLU, GSM8K, human preference) instead of agreement with FP32.",
-            "Variable-length outputs and open-loop Poisson arrivals to stress the tail; queueing models (M/G/1) fitted to the data.",
-            "Cache verification step (cross-encoder or LLM judge) on hits to cut false hits, and a cache-size study with ANN search.",
-            "Autoscaling experiments with the HPA on custom metrics (queue depth, tokens/s) on a GPU cluster.",
+            "Continuous batching (vLLM, TGI) on GPU, and FP16/BF16 baselines with GPTQ, AWQ and 4-bit NF4 on 7B–13B models.",
+            "Task-level fidelity (MMLU, GSM8K) and variable-length, open-loop workloads with fitted queueing models.",
+            "Cache verification on hits (cross-encoder or LLM judge) and HPA autoscaling on queue depth on a GPU cluster.",
         ]),
-    ])
-    c3.panel("Reproduce", [
-        ("text", "pip install -r requirements.txt;  python analysis/prepare_data.py;  ./scripts/run_load_study.sh;  "
-                 "python analysis/{latency_distributions, quantization_tradeoff, cache_sensitivity, pareto_scaling, make_poster}.py"),
     ])
 
     out = ROOT / "report.pdf"

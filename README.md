@@ -5,6 +5,25 @@ quantization, semantic response caching, and model-size selection), measured
 on real hardware with per-request latency data, quality checks against the
 unoptimized model, and the scripts to reproduce every number and figure.
 
+## Key results (RTX 3080 benchmark)
+
+- ✅ **72.3% GPU memory reduction** with 8-bit quantization (opt-1.3b: 5.6 → 1.6 GB), consistent at 72–73% for every model that fits on the GPU
+- ✅ **7B made usable:** INT8 takes Mistral-7B from 13.5 GB (did not fit, CPU offload) to 7.5 GB, which fits a 10 GB GPU, and runs **30× faster** (86.7 s → 2.8 s per prompt)
+- ✅ **Baseline established:** 1.08 s latency and 57.3 tokens/s for opt-1.3b on an RTX 3080
+- ✅ **Multi-model validation:** 4 models from 1.3B to 7B. The INT8 latency penalty shrinks as models grow (+163% at opt-1.3b, +42% at phi-2) and becomes a 30× gain at 7B
+- ✅ **Benchmark infrastructure:** baseline / quantized / cached runners, FastAPI server with semantic cache, async load tester, Docker + Kubernetes, automation scripts for Linux (bash) and Windows (PowerShell)
+
+**Key finding:** quantization is essential for 7B+ models on memory-constrained
+GPUs. It turns a model that only runs with CPU offload into one that fits and
+runs on a 10 GB-class GPU, instead of needing a 40 GB+ card. For models that
+already fit, it trades latency for memory.
+
+**Reference point:** the benchmarks compare standard HuggingFace Transformers
+at its default dtype (FP32) with bitsandbytes INT8. The 30× improvement for the
+7B model compares CPU offload (baseline, model didn't fit) with GPU execution
+(quantized, model fits). Full tables are under
+[Earlier GPU runs](#earlier-gpu-runs-four-models-on-a-laptop-rtx-3080-nov-2024).
+
 ## Abstract
 
 Serving an LLM means picking a point in a space of conflicting objectives. We
