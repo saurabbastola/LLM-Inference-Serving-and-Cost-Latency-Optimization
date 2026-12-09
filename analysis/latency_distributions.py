@@ -11,7 +11,7 @@ import json
 
 import numpy as np
 import pandas as pd
-from scipy.stats import norm
+from scipy.stats import mannwhitneyu, norm
 
 from common import COLORS, INK, INK2, LABELS, RAW, save, plt
 
@@ -58,6 +58,32 @@ def summarize(df: pd.DataFrame, n_boot: int = 2000) -> pd.DataFrame:
     s = pd.DataFrame(out)
     s["regime"] = pd.Categorical(s["regime"], ORDER)
     return s.sort_values(["concurrency", "regime"]).reset_index(drop=True)
+
+
+def compare_to_baseline(df: pd.DataFrame, n_boot: int = 2000) -> pd.DataFrame:
+    """Each regime vs FP32 at the same load: Mann-Whitney U, Cliff's delta, bootstrap CI of the p50 and mean difference."""
+    rng = np.random.default_rng(1)
+    out = []
+    for c in sorted(df["concurrency"].unique()):
+        base = df[(df.regime == "baseline") & (df.concurrency == c)]["client_latency_ms"].to_numpy()
+        for regime in ORDER[1:]:
+            x = df[(df.regime == regime) & (df.concurrency == c)]["client_latency_ms"].to_numpy()
+            if not len(x) or not len(base):
+                continue
+            u, p = mannwhitneyu(x, base, alternative="two-sided")
+            bx, bb = rng.choice(x, (n_boot, len(x))), rng.choice(base, (n_boot, len(base)))
+            d50 = np.median(bx, axis=1) - np.median(bb, axis=1)
+            dmean = bx.mean(axis=1) - bb.mean(axis=1)
+            out.append({
+                "regime": regime, "concurrency": c,
+                "p50_diff_ms": np.median(x) - np.median(base),
+                "p50_diff_ci_low": np.percentile(d50, 2.5), "p50_diff_ci_high": np.percentile(d50, 97.5),
+                "mean_diff_ms": x.mean() - base.mean(),
+                "mean_diff_ci_low": np.percentile(dmean, 2.5), "mean_diff_ci_high": np.percentile(dmean, 97.5),
+                "cliffs_delta": 2 * u / (len(x) * len(base)) - 1,  # P(x > base) - P(x < base); negative = faster
+                "mannwhitney_p": p,
+            })
+    return pd.DataFrame(out)
 
 
 def plot_ecdf(df: pd.DataFrame) -> None:
@@ -115,6 +141,9 @@ def main() -> None:
     pd.set_option("display.width", 200)
     print(s[["regime", "concurrency", "n", "p50_ms", "p95_ms", "p99_ms", "p999_ms", "iqr_ms",
              "tail_amp_p99_p50", "p99_lognormal_ms", "cache_hit_rate", "throughput_rps"]].round(2).to_string(index=False))
+    tests = compare_to_baseline(df)
+    tests.to_csv(RAW / "latency_tests.csv", index=False, float_format="%.4g")
+    print(tests.round(4).to_string(index=False))
     plot_ecdf(df)
     plot_violin(df, s)
 
