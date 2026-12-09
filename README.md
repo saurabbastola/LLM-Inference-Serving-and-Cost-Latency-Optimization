@@ -1,48 +1,330 @@
-# LLM Inference Serving: Cost and Latency Benchmarks
+# LLM Inference Serving: Latency, Memory, Quality and Cost Trade-offs
 
-Benchmarks for serving open LLMs with HuggingFace Transformers, comparing an
-FP16 baseline against 8-bit quantization and request caching.
+An empirical study of three common serving optimizations for open LLMs (weight
+quantization, semantic response caching, and model-size selection), measured
+on real hardware with per-request latency data, quality checks against the
+unoptimized model, and the scripts to reproduce every number and figure.
 
-## Layout
+## Abstract
 
-```text
-benchmarks/   baseline / quantized / cached benchmark runners (HF Transformers)
-engine/       vLLM-backed FastAPI server, exact-match cache, metrics
-serving/      minimal FastAPI server
-dashboard/    cost-per-token calculator used by the server
-kubernetes/   Deployment, Service and HPA manifests
-grafana/      Prometheus config and dashboards
-Results/      benchmark reports and the scripts that build them
-data/         prompt set
-docs/         setup guides (Linux, Docker, multi-model runs)
+Serving an LLM means picking a point in a space of conflicting objectives. We
+look at four of them: tail latency $L_{p99}$, peak memory $M_{\text{peak}}$,
+semantic fidelity to the unoptimized model $F$, and cost per generated token
+$C$. For a configuration $x$ (model size, precision, cache threshold), we want
+the configurations that are not dominated on
+
+$$
+\min_{x}\;\big(L_{p99}(x),\; M_{\text{peak}}(x),\; C(x),\; -F(x)\big)
+\quad \text{s.t.}\quad L_{p99}(x) \le L_{\text{SLA}},\;\; M_{\text{peak}}(x) \le M_{\text{GPU}}.
+$$
+
+We measure four experiments: (E1) per-request latency of FP32, INT8 and
+semantic-cache serving under 1, 4 and 8 concurrent clients; (E2) INT8 memory,
+speed and output fidelity from 125M to 1.3B parameters; (E3) the semantic cache
+threshold's trade-off between hit rate and wrong answers on 2,000 labelled Quora
+question pairs; and (E4) cost per token vs tail latency for 1.3B–7B models on a
+GPU. Main findings:
+
+1. **Without batching, load moves the whole latency distribution.** p50 goes
+   from 0.43 s to 1.71 s to 3.22 s at 1, 4 and 8 clients, while throughput
+   stays at about 2.5 req/s. Almost all of the added time is queueing (2.7 s of
+   the 3.1 s mean at 8 clients). The p99/p50 ratio actually shrinks (1.21 → 1.10).
+2. **INT8 cuts weight memory by 43–73%; whether it speeds things up depends
+   on the hardware.** On CPU, dynamic INT8 is 1.0× at 125M, 1.09× at 350M and
+   1.70× at 1.3B. With bitsandbytes on GPU it is 1.4–2.6× *slower* for every
+   model that fits in FP32, and 30× faster for the one that doesn't (Mistral-7B).
+3. **Perplexity understates how much quantization changes outputs.** WikiText-2
+   perplexity rises only 1.7–5.1%, yet greedy INT8 outputs match FP32 exactly
+   only 5–7.5% of the time (ROUGE-L 0.37–0.52).
+4. **Semantic caching has a hard accuracy ceiling on real paraphrase data.** With
+   bge-base embeddings (ROC AUC 0.86), keeping wrong answers at or below 10% of
+   hits needs t ≥ 0.96, and at that threshold the cache catches only 18% of
+   true duplicates. A hit costs 13 ms against about 430 ms for generation, but
+   with hit rates below 50% the cache improves mean latency and throughput, not
+   p50 or p99.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    C[Clients<br/>benchmarks/load_test.py] -->|POST /generate| API[FastAPI<br/>serving/app.py]
+    API --> SC{Semantic cache<br/>bge-base embedding,<br/>cosine ≥ t?}
+    SC -->|hit| R[Cached answer]
+    SC -->|miss| Q[Request queue<br/>one model instance, no batching]
+    Q --> E[Inference engine<br/>HF Transformers<br/>FP32 or INT8 dynamic]
+    E -->|store embedding + answer| SC
+    E --> R
+    subgraph K8s[Kubernetes, kubernetes/]
+        HPA[HPA on CPU / memory] -.scales.-> API
+    end
 ```
 
-## Running a benchmark
+| Component | Code | Notes |
+|---|---|---|
+| Serving layer | `serving/app.py` | FastAPI, CPU. `MODEL_NAME`, `QUANTIZE=none\|int8`, `SEMANTIC_CACHE_THRESHOLD` |
+| Semantic cache | `engine/caching/semantic_cache.py` | Normalized embeddings, brute-force cosine, lookup before the queue |
+| Quantized engine | `benchmarks/run_utils.py::load_cpu_model` | `torch.ao` dynamic INT8 on every `nn.Linear` (CPU); bitsandbytes INT8 on CUDA |
+| GPU server (not used in the measurements) | `engine/serving/api.py` | vLLM backend, exact-match cache, Prometheus `/metrics` for the Grafana dashboards |
+| Autoscaling | `kubernetes/` | Deployment, Service, HPA (CPU 70% / memory 80%, 1–10 replicas). Not part of the measured runs |
 
-Run from the repo root (the scripts import `benchmarks.*`, so use `-m`):
+The server keeps a single model instance behind a lock and does not batch, so
+concurrent requests queue. This is deliberate: it is how a plain Transformers
+deployment behaves, and it makes the queueing contribution to tail latency
+easy to see. Cache lookups happen before the queue, so hits skip it.
+
+## Methodology
+
+### Experiments
+
+| | E1 Tail latency | E2 Quantization quality | E3 Cache threshold | E4 Cost & scaling |
+|---|---|---|---|---|
+| Hardware | Apple M5 Pro, 24 GB, CPU | Apple M5 Pro, 24 GB, CPU | Apple M5 Pro, CPU | Laptop RTX 3080 16 GB¹ |
+| Models | opt-350m | opt-125m, opt-350m, opt-1.3b | bge-base-en-v1.5 (embedder) | opt-1.3b, opt-2.7b, phi-2, Mistral-7B-Instruct-v0.2 |
+| Precision | FP32, INT8 dynamic | FP32, INT8 dynamic | – | default dtype (FP32²), INT8 bitsandbytes |
+| Workload | 200 requests from QQP: 100 seed questions, 50 paraphrases of seeds, 50 new | 40 QQP questions; WikiText-2 test | 2,000 QQP validation pairs, 50% duplicates | 5 prompts, batch 1 |
+| Generation | greedy, 32 new tokens | greedy, 48 new tokens | – | sampling (T=0.7, top-p 0.95), 64 new tokens (32 for 7B) |
+| Load | closed loop, 1 / 4 / 8 concurrent clients | sequential | – | sequential |
+| Script | `scripts/run_load_study.sh`, `analysis/latency_distributions.py` | `analysis/quantization_tradeoff.py` | `analysis/cache_sensitivity.py` | `analysis/pareto_scaling.py` |
+
+Software: Python 3.11, PyTorch 2.15, transformers 5.27, sentence-transformers.
+Seeds are fixed for data sampling and bootstrap resampling.
+
+¹ The original notes say "RTX 3080, 10 GB", but FP32 opt-2.7b peaked at 10.6 GiB,
+which a 10 GB card cannot hold. The runs were on a Razer/Lambda laptop, whose
+RTX 3080 has 16 GB.
+² `run_baseline.py` was run without `--dtype`, and transformers 4.x then loads
+FP32. The measured 3.8 bytes per parameter confirms it. Earlier write-ups
+called this baseline FP16; they were wrong.
+
+### Metrics
+
+- **Latency**: end-to-end at the client. Quantiles p50/p90/p95/p99/p99.9,
+  IQR, tail amplification $p_{99}/p_{50}$, and a 2,000-sample bootstrap 95% CI on p99.
+  With n = 200, p99.9 is effectively the maximum and is reported for completeness only.
+- **Memory**: E2 uses the serialized `state_dict` size (counts packed INT8
+  weights correctly); E4 uses `torch.cuda.max_memory_allocated`.
+- **Fidelity**: WikiText-2 perplexity (24 non-overlapping 512-token windows);
+  agreement of INT8 greedy outputs with FP32 greedy outputs on the same
+  prompts: ROUGE-L F1, cosine similarity of output embeddings, exact match.
+- **Cache**: hit rate $P(s \ge t)$, false-hit rate $P(y=0 \mid s \ge t)$
+  (hits that return another question's answer), duplicate recall
+  $P(s \ge t \mid y=1)$, ROC AUC.
+- **Cost**: $C = \dfrac{\text{GPU \$/h}}{\text{tokens/s} \times 3600} \times 10^6$
+  per 1M generated tokens, single stream, using the $0.50/h RTX 3080 rate from
+  `dashboard/cost_calculator.py`. Batching would lower all of these.
+- **p99 for E4**: those runs only kept p50 and p95, so p99 is extrapolated by
+  fitting a lognormal to the two quantiles:
+  $\sigma = \ln(p_{95}/p_{50})/z_{0.95}$, $\hat p_{99} = p_{50}\,e^{z_{0.99}\sigma}$.
+  E1 checks this estimator against measured p99.
+
+## Results
+
+### E1: Tail latency under load (opt-350m, CPU, 200 requests per cell)
+
+![Latency ECDF](Results/figures/latency_ecdf.png)
+![Latency violins](Results/figures/latency_violin.png)
+
+| Regime | Clients | p50 | p90 | p95 | p99 [95% CI] | p99.9 | IQR | p99/p50 | Mean | Req/s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FP32 baseline | 1 | 431 | 461 | 470 | 520 [478, 628] | 626 | 13 | 1.21 | 412 | 2.43 |
+| INT8 dynamic | 1 | 373 | 393 | 406 | 431 [407, 483] | 473 | 9 | 1.16 | 365 | 2.74 |
+| Semantic cache (t = 0.90) | 1 | 442 | 468 | 496 | 557 [504, 580] | 576 | 32 | 1.26 | 372 | 2.69 |
+| FP32 baseline | 4 | 1707 | 1749 | 1767 | 1842 [1774, 1869] | 1866 | 226 | 1.08 | 1616 | 2.46 |
+| INT8 dynamic | 4 | 1509 | 1576 | 1588 | 1627 [1600, 1629] | 1629 | 104 | 1.08 | 1472 | 2.70 |
+| Semantic cache (t = 0.90) | 4 | 1600 | 1742 | 1756 | 1797 [1769, 1816] | 1813 | 299 | 1.12 | 1400 | 2.83 |
+| FP32 baseline | 8 | 3223 | 3434 | 3477 | 3533 [3490, 3559] | 3559 | 402 | 1.10 | 3147 | 2.50 |
+| INT8 dynamic | 8 | 2937 | 3039 | 3054 | 3070 [3057, 3082] | 3082 | 183 | 1.05 | 2856 | 2.76 |
+| Semantic cache (t = 0.90) | 8 | 3228 | 3484 | 3503 | 3542 [3519, 3547] | 3546 | 469 | 1.10 | 2784 | 2.81 |
+
+All latencies in ms, measured at the client. Raw data: `Results/raw/load_*.json`, summary: `Results/raw/latency_summary.csv`.
+
+- **Latency grows linearly with clients because throughput is fixed.** A
+  single unbatched model instance serves about 2.5 req/s whatever the load, so
+  by Little's law the latency scales with the number of clients. At 8 clients,
+  2.7 s of the 3.1 s mean is time spent waiting for the model lock. Adding
+  clients does not add capacity; batching or more replicas (the HPA) would.
+- **Tail amplification is low and shrinks with load.** p99/p50 falls from
+  1.21 to 1.10. The workload has fixed-length outputs, so service time barely
+  varies, and queueing adds a nearly constant delay that pushes the median up
+  more than it spreads the tail. Workloads with variable output lengths will
+  have heavier tails than these.
+- **INT8 helps at every load level**: 9–14% lower p50 and 10–13% more
+  throughput for opt-350m on this CPU, with a 30–55% smaller IQR.
+- **The cache makes the distribution bimodal.** 25 of 50 paraphrased
+  duplicates hit (median 13 ms); 0 of 50 unrelated questions false-hit. With a
+  12.5% overall hit rate, p50 and p99 are still cache misses. Misses pay an
+  extra ~12 ms for the embedding lookup, so at 1 client p50 is slightly *worse*
+  than the baseline. The benefit is in the mean (−10% to −13%) and in
+  throughput (+11% to +15%), since hits free up model time.
+- **The lognormal estimate of p99 from p50 and p95 lands within −7% to +2% of
+  the measured p99** across all nine cells. That is the justification for
+  using it on the RTX 3080 data in E4.
+
+### E2: INT8 memory, speed and fidelity by model size (CPU)
+
+![Quantization trade-off](Results/figures/quantization_tradeoff.png)
+
+| Model | Weights FP32 → INT8 | Tokens/s FP32 → INT8 | Speedup | Perplexity FP32 → INT8 | ROUGE-L vs FP32 (p10) | Embedding cos (p10) | Exact match |
+|---|---|---|---|---|---|---|---|
+| opt-125m | 501 → 285 MB (−43%) | 177 → 178 | 1.01× | 41.9 → 44.1 (+5.1%) | 0.52 (0.22) | 0.81 (0.62) | 7.5% |
+| opt-350m | 1325 → 442 MB (−67%) | 72 → 78 | 1.09× | 33.4 → 33.9 (+1.7%) | 0.46 (0.12) | 0.80 (0.60) | 7.5% |
+| opt-1.3b | 5263 → 1743 MB (−67%) | 21 → 36 | 1.70× | 21.7 → 22.6 (+4.3%) | 0.37 (0.14) | 0.77 (0.53) | 5.0% |
+
+- **Memory**: dynamic INT8 quantizes only `nn.Linear` weights. Embeddings
+  stay FP32, which is why opt-125m (large embedding share) saves only 43%.
+- **Speed**: the INT8 gain grows with model size because decoding is
+  memory-bandwidth bound: the bigger the weights, the more there is to gain
+  from moving a quarter of the bytes. Compare E4, where bitsandbytes INT8 on GPU is
+  *slower*: it de-quantizes outlier features on the fly, which costs more than
+  it saves when the model already fits in memory.
+- **Fidelity**: by perplexity, INT8 is nearly free (+1.7% to +5.1%). By
+  output agreement, it is not: greedy decoding flips at the first token where
+  the top two logits are close, and from then on the texts diverge. Only 5–7.5%
+  of outputs are identical and the 10th-percentile ROUGE-L is 0.12–0.22. If a
+  deployment depends on reproducing FP32 outputs (regression tests, cached
+  evals), perplexity is the wrong acceptance metric. Paired outputs are in
+  `Results/raw/quantization_outputs.json`.
+
+### E3: Semantic cache threshold sensitivity (2,000 QQP validation pairs)
+
+![Cache threshold sweep](Results/figures/cache_threshold_sensitivity.png)
+![Similarity histogram](Results/figures/cache_similarity_hist.png)
+
+| Threshold t | Hit rate | False-hit rate (wrong answers among hits) | Duplicate recall | FPR |
+|---|---|---|---|---|
+| 0.80 | 62.3% | 28.1% | 89.6% | 35.0% |
+| 0.85 | 47.7% | 22.4% | 74.0% | 21.4% |
+| 0.90 | 30.2% | 15.2% | 51.3% | 9.2% |
+| 0.93 | 19.5% | 13.1% | 33.9% | 5.1% |
+| 0.95 | 12.8% | 10.5% | 23.0% | 2.7% |
+| **0.96** | **10.0%** | **9.5%** [5.6, 13.7] | **18.2%** [15.7, 20.6] | 1.9% |
+| 0.97 | 7.6% | 7.9% | 13.9% | 1.2% |
+
+Hit rate depends on the 50/50 duplicate mix. False-hit rate, recall and FPR do not.
+Brackets are bootstrap 95% CIs. One lookup (embedding a query) costs 11.5 ms on CPU.
+
+- **There is no clean knee.** Non-duplicate QQP pairs are usually about the same
+  topic (mean similarity 0.71 vs 0.89 for duplicates), so the two
+  distributions overlap heavily above 0.8. Every threshold that catches most
+  duplicates also serves a wrong answer for one hit in five or more.
+- **Operating point.** The highest hit rate with false hits ≤ 10% is t = 0.96:
+  one duplicate in five is caught, and 1 in 10 hits is still wrong. The common default
+  of 0.90 catches half the duplicates but 15% of its hits are wrong answers.
+- In E1 the workload's "new" questions were unrelated to the seeds, so they
+  never false-hit at t = 0.90. QQP's hard negatives are the realistic case.
+  Picking the threshold from an easy workload would underestimate the error.
+
+### E4: Cost vs tail latency and scaling (laptop RTX 3080, 16 GB)
+
+![Pareto and scaling](Results/figures/pareto_scaling.png)
+
+| Model | Precision | p50 | p95 | p99 (est.) | Tokens/s | Peak memory | $ / 1M tokens |
+|---|---|---|---|---|---|---|---|
+| opt-1.3b | FP32 | 1.08 s | 1.18 s | 1.23 s | 58.8 | 5.5 GiB | 2.36 |
+| opt-1.3b | INT8 | 2.84 s | 2.96 s | 3.01 s | 22.4 | 1.5 GiB | 6.20 |
+| opt-2.7b | FP32 | 2.07 s | 2.19 s | 2.24 s | 30.6 | 10.6 GiB | 4.53 |
+| opt-2.7b | INT8 | 3.63 s | 3.87 s | 3.97 s | 17.2 | 2.8 GiB | 8.05 |
+| phi-2 | FP32 | 2.17 s | 2.29 s | 2.34 s | 28.9 | 10.4 GiB | 4.80 |
+| phi-2 | INT8 | 3.09 s | 3.24 s | 3.30 s | 20.4 | 2.9 GiB | 6.81 |
+| Mistral-7B | FP32 (CPU offload) | 86.7 s | 87.1 s | 87.3 s | 0.39 | 13.2 GiB | 354 |
+| Mistral-7B | INT8 | 2.83 s | 3.01 s | 3.09 s | 11.9 | 7.4 GiB | 11.69 |
+
+Cheapest precision per model that meets a p99 SLA:
+
+| Model | p99 ≤ 2 s | p99 ≤ 3.5 s | p99 ≤ 5 s |
+|---|---|---|---|
+| opt-1.3b | FP32 | FP32 | FP32 |
+| opt-2.7b | – | FP32 | FP32 |
+| phi-2 | – | FP32 | FP32 |
+| Mistral-7B | – | INT8 | INT8 |
+
+- **Memory scales linearly**: 3.8 bytes/param for the default-dtype
+  baseline (so it was FP32) and 1.06 bytes/param for INT8, with intercepts of
+  0.8 GiB and 0.2 GiB for activations and CUDA context.
+- **FP32 latency scales as params^0.94** (log-log fit on the three models
+  that fit, R² > 0.999), about what memory-bound decoding predicts.
+  **bitsandbytes INT8 latency is flat at about 3 s from 1.3B to 7B** (exponent
+  ≈ 0): a fixed per-token overhead dominates, not the weight size.
+- **Pareto set**: without a quality axis, FP32 opt-1.3b dominates every other
+  configuration on cost and latency; smaller is always cheaper. The useful
+  question is which precision to use once a model size is chosen for quality.
+  For models that fit in FP32 the answer is FP32: INT8 costs 40–160% more per
+  token. INT8 pays off only when it is the difference between fitting
+  and not fitting: FP32 Mistral-7B costs $354 per 1M tokens with CPU offload,
+  INT8 $11.69, a 30× gap.
+- These are single-stream, batch-1 costs from one run of 5 prompts. With
+  batching (vLLM, TGI) GPU cost per token drops by an order of magnitude or
+  more, and the ranking between precisions may change.
+
+## Reproducing
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt          # add requirements-gpu.txt on NVIDIA
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt        # + requirements-gpu.txt on Linux/NVIDIA for bitsandbytes and vLLM
 
-python -m benchmarks.run_baseline  --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/baseline.json
-python -m benchmarks.run_quantized --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/quantized.json --bnb-int8
-python -m benchmarks.run_cached    --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/cached.json
+python analysis/prepare_data.py        # QQP pairs + load-test workload into data/
 
-python Results/generate_report.py
+# E1: tail latency (~15 min on an M5 Pro): server per cell, results in Results/raw/load_*.json
+./scripts/run_load_study.sh            # MODEL=..., THRESHOLD=0.90, CONCURRENCY="1 4 8"
+python analysis/latency_distributions.py
+
+python analysis/quantization_tradeoff.py   # E2 (~10 min)
+python analysis/cache_sensitivity.py       # E3 (~1 min)
+python analysis/pareto_scaling.py          # E4 (reads Results/multi_model_comparison_report.txt)
+
+jupyter nbconvert --to notebook --execute --inplace analysis/inference_tradeoff_study.ipynb
+pytest
 ```
 
-## Results so far (RTX 3080, 10 GB)
+GPU benchmarks (the E4 data source), from the repo root:
 
-| Model | FP16 p50 | INT8 p50 | FP16 memory | INT8 memory |
-|---|---|---|---|---|
-| opt-1.3b | 1.08 s | 2.84 s | 5.6 GB | 1.6 GB |
-| opt-2.7b | 2.07 s | 3.63 s | 10.9 GB | 2.9 GB |
-| phi-2 | 2.17 s | 3.09 s | 10.7 GB | 3.0 GB |
-| Mistral-7B | 86.7 s* | 2.83 s | 13.5 GB | 7.5 GB |
+```bash
+python -m benchmarks.run_baseline  --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/baseline.json --dtype fp16
+python -m benchmarks.run_quantized --model facebook/opt-1.3b --prompts data/prompts.jsonl --metrics out/quantized.json --bnb-int8
+./scripts/run_multi_model_bench.sh && python Results/generate_multi_model_report.py
+```
 
-\* FP16 Mistral-7B does not fit in 10 GB and was partly offloaded to CPU.
+Serving:
 
-INT8 cuts weight memory by about 72% for models that fit, at a 40–160%
-latency cost. For a model that doesn't fit in FP16, INT8 is what keeps it on
-the GPU. Full reports are in `Results/`.
+```bash
+# local
+MODEL_NAME=facebook/opt-350m QUANTIZE=int8 SEMANTIC_CACHE_THRESHOLD=0.96 uvicorn serving.app:app --port 8000
+curl -s localhost:8000/generate -H 'content-type: application/json' -d '{"prompt": "How do I learn Python?", "max_new_tokens": 32}'
+
+# Docker (CPU image)
+docker compose up --build
+QUANTIZE=int8 SEMANTIC_CACHE_THRESHOLD=0.96 docker compose up
+
+# Kubernetes
+kubectl apply -f kubernetes/
+```
+
+## Repository layout
+
+```text
+analysis/     the four analysis scripts, data prep, the notebook, tests
+benchmarks/   GPU benchmark runners, CPU model loader, async load tester
+serving/      FastAPI model server used for the measurements
+engine/       semantic cache, vLLM server + exact-match cache + metrics (GPU path)
+dashboard/    cost-per-token calculator
+kubernetes/   Deployment, Service, HPA
+grafana/      Prometheus config and dashboards (for engine/serving/api.py)
+scripts/      benchmark and load-study drivers
+Results/      reports, raw per-request data (raw/), figures (figures/)
+data/         prompt set; QQP-derived files are rebuilt by prepare_data.py
+docs/         Linux, Docker and multi-model setup notes
+```
+
+## Limitations
+
+- E1–E3 ran on CPU, not a GPU server. The queueing and caching effects carry
+  over; absolute latencies and the INT8 speed result do not. INT8 dynamic
+  quantization on CPU and bitsandbytes INT8 on GPU are different kernels.
+- E4 has one run of 5 prompts per configuration and no per-request data, so its
+  p99 values are model-based estimates.
+- Fidelity is measured against the FP32 model, not against human references.
+  OPT base models give low-quality answers either way.
+- QQP pairs are judged one-to-one. A live cache compares each query with every
+  stored entry, which raises the chance of a false hit as the cache grows.
+- The server has no batching. vLLM-style continuous batching would change the
+  latency-vs-load curve a lot and is the natural next comparison.

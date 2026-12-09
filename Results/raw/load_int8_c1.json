@@ -1,0 +1,2014 @@
+{
+ "regime": "int8",
+ "concurrency": 1,
+ "server": {
+  "status": "ok",
+  "model": "facebook/opt-350m",
+  "quantize": "int8",
+  "cache_entries": null
+ },
+ "max_new_tokens": 32,
+ "wall_s": 72.93894625001121,
+ "requests": [
+  {
+   "id": "r0",
+   "kind": "seed",
+   "client_latency_ms": 369.95274998480454,
+   "server_latency_ms": 368.5799590020906,
+   "queue_ms": 0.11362499208189547,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r1",
+   "kind": "seed",
+   "client_latency_ms": 369.57437501405366,
+   "server_latency_ms": 368.35649999557063,
+   "queue_ms": 0.11116699897684157,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r2",
+   "kind": "seed",
+   "client_latency_ms": 360.419082979206,
+   "server_latency_ms": 359.17995902127586,
+   "queue_ms": 0.09995899745263159,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r3",
+   "kind": "seed",
+   "client_latency_ms": 374.23249997664243,
+   "server_latency_ms": 373.0252080131322,
+   "queue_ms": 0.11141601135022938,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r4",
+   "kind": "seed",
+   "client_latency_ms": 374.92045800900087,
+   "server_latency_ms": 373.6408749828115,
+   "queue_ms": 0.10383300832472742,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r5",
+   "kind": "seed",
+   "client_latency_ms": 392.61504099704325,
+   "server_latency_ms": 391.451582981972,
+   "queue_ms": 0.13333300012163818,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r6",
+   "kind": "seed",
+   "client_latency_ms": 483.2319169945549,
+   "server_latency_ms": 482.01991702080704,
+   "queue_ms": 0.12970800162293017,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r7",
+   "kind": "seed",
+   "client_latency_ms": 399.99633401748724,
+   "server_latency_ms": 398.2373749895487,
+   "queue_ms": 0.120542012155056,
+   "generated_tokens": 26,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r8",
+   "kind": "seed",
+   "client_latency_ms": 412.94154201750644,
+   "server_latency_ms": 411.68462502537295,
+   "queue_ms": 0.12325000716373324,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r9",
+   "kind": "seed",
+   "client_latency_ms": 392.53829198423773,
+   "server_latency_ms": 391.3098329794593,
+   "queue_ms": 0.1858329924289137,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r10",
+   "kind": "seed",
+   "client_latency_ms": 377.699707983993,
+   "server_latency_ms": 376.4762500068173,
+   "queue_ms": 0.13433399726636708,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r11",
+   "kind": "seed",
+   "client_latency_ms": 372.249042004114,
+   "server_latency_ms": 371.0414170054719,
+   "queue_ms": 0.11183400056324899,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r12",
+   "kind": "seed",
+   "client_latency_ms": 349.13966699969023,
+   "server_latency_ms": 347.92150001158006,
+   "queue_ms": 0.1143749977927655,
+   "generated_tokens": 30,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r13",
+   "kind": "seed",
+   "client_latency_ms": 372.1278339799028,
+   "server_latency_ms": 370.91879098443314,
+   "queue_ms": 0.1176249934360385,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r14",
+   "kind": "seed",
+   "client_latency_ms": 370.2634169894736,
+   "server_latency_ms": 369.0859159978572,
+   "queue_ms": 0.10683300206437707,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r15",
+   "kind": "seed",
+   "client_latency_ms": 368.1371250131633,
+   "server_latency_ms": 366.9856670021545,
+   "queue_ms": 0.09804198634810746,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r16",
+   "kind": "seed",
+   "client_latency_ms": 370.35920898779295,
+   "server_latency_ms": 369.13791598635726,
+   "queue_ms": 0.11624998296611011,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r17",
+   "kind": "seed",
+   "client_latency_ms": 373.7709580163937,
+   "server_latency_ms": 372.55283299600706,
+   "queue_ms": 0.11029199231415987,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r18",
+   "kind": "seed",
+   "client_latency_ms": 392.2838330036029,
+   "server_latency_ms": 391.0982090164907,
+   "queue_ms": 0.1459590275771916,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r19",
+   "kind": "seed",
+   "client_latency_ms": 373.11908398987725,
+   "server_latency_ms": 371.97658300283365,
+   "queue_ms": 0.11041600373573601,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r20",
+   "kind": "seed",
+   "client_latency_ms": 221.33058297913522,
+   "server_latency_ms": 220.19470800296403,
+   "queue_ms": 0.10775000555440784,
+   "generated_tokens": 19,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r21",
+   "kind": "seed",
+   "client_latency_ms": 370.1205840043258,
+   "server_latency_ms": 368.93037499976344,
+   "queue_ms": 0.0899170117918402,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r22",
+   "kind": "seed",
+   "client_latency_ms": 370.5266250181012,
+   "server_latency_ms": 369.3844580266159,
+   "queue_ms": 0.11175000690855086,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r23",
+   "kind": "seed",
+   "client_latency_ms": 373.8562910002656,
+   "server_latency_ms": 372.6485410006717,
+   "queue_ms": 0.11345799430273473,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r24",
+   "kind": "seed",
+   "client_latency_ms": 371.0893749957904,
+   "server_latency_ms": 369.89895801525563,
+   "queue_ms": 0.10525001562200487,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r25",
+   "kind": "seed",
+   "client_latency_ms": 376.6315829998348,
+   "server_latency_ms": 375.4255420062691,
+   "queue_ms": 0.108584004919976,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r26",
+   "kind": "seed",
+   "client_latency_ms": 373.1600410246756,
+   "server_latency_ms": 372.0130000147037,
+   "queue_ms": 0.10558299254626036,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r27",
+   "kind": "seed",
+   "client_latency_ms": 392.2507080133073,
+   "server_latency_ms": 391.067667020252,
+   "queue_ms": 0.1333750260528177,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r28",
+   "kind": "seed",
+   "client_latency_ms": 370.68112500128336,
+   "server_latency_ms": 369.49474998982623,
+   "queue_ms": 0.10212499182671309,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r29",
+   "kind": "seed",
+   "client_latency_ms": 372.06524997600354,
+   "server_latency_ms": 370.91470797895454,
+   "queue_ms": 0.10145799024030566,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r30",
+   "kind": "seed",
+   "client_latency_ms": 375.8985830063466,
+   "server_latency_ms": 374.76433301344514,
+   "queue_ms": 0.10283300071023405,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r31",
+   "kind": "seed",
+   "client_latency_ms": 373.115417023655,
+   "server_latency_ms": 371.9857079850044,
+   "queue_ms": 0.10608299635350704,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r32",
+   "kind": "seed",
+   "client_latency_ms": 407.31275000143796,
+   "server_latency_ms": 406.14854198065586,
+   "queue_ms": 0.15304199769161642,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r33",
+   "kind": "seed",
+   "client_latency_ms": 376.39491600566544,
+   "server_latency_ms": 375.230042001931,
+   "queue_ms": 0.11687501682899892,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r34",
+   "kind": "seed",
+   "client_latency_ms": 370.4037500137929,
+   "server_latency_ms": 369.2708339949604,
+   "queue_ms": 0.10566698620095849,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r35",
+   "kind": "seed",
+   "client_latency_ms": 387.5282920198515,
+   "server_latency_ms": 386.32341602351516,
+   "queue_ms": 0.1128750154748559,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r36",
+   "kind": "seed",
+   "client_latency_ms": 359.65604201192036,
+   "server_latency_ms": 358.43300001579337,
+   "queue_ms": 0.09012501686811447,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r37",
+   "kind": "seed",
+   "client_latency_ms": 405.4959999921266,
+   "server_latency_ms": 404.27970900782384,
+   "queue_ms": 0.10895900777541101,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r38",
+   "kind": "seed",
+   "client_latency_ms": 407.00249999645166,
+   "server_latency_ms": 405.7684169965796,
+   "queue_ms": 0.12191699352115393,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r39",
+   "kind": "seed",
+   "client_latency_ms": 402.37024999805726,
+   "server_latency_ms": 401.21466701384634,
+   "queue_ms": 0.10404200293123722,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r40",
+   "kind": "seed",
+   "client_latency_ms": 390.7812079996802,
+   "server_latency_ms": 389.54329199623317,
+   "queue_ms": 0.10191701585426927,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r41",
+   "kind": "seed",
+   "client_latency_ms": 369.02170901885256,
+   "server_latency_ms": 367.7726250025444,
+   "queue_ms": 0.10050000855699182,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r42",
+   "kind": "seed",
+   "client_latency_ms": 188.5994999902323,
+   "server_latency_ms": 187.363707984332,
+   "queue_ms": 0.11074999929405749,
+   "generated_tokens": 16,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r43",
+   "kind": "seed",
+   "client_latency_ms": 373.6724159971345,
+   "server_latency_ms": 372.4585830059368,
+   "queue_ms": 0.10412500705569983,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r44",
+   "kind": "seed",
+   "client_latency_ms": 177.4585829989519,
+   "server_latency_ms": 176.2714170035906,
+   "queue_ms": 0.12279200018383563,
+   "generated_tokens": 15,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r45",
+   "kind": "seed",
+   "client_latency_ms": 370.48962502740324,
+   "server_latency_ms": 369.34441700577736,
+   "queue_ms": 0.1017920149024576,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r46",
+   "kind": "seed",
+   "client_latency_ms": 360.35912501392886,
+   "server_latency_ms": 359.1913749987725,
+   "queue_ms": 0.09295900235883892,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r47",
+   "kind": "seed",
+   "client_latency_ms": 376.650874997722,
+   "server_latency_ms": 375.48041599802673,
+   "queue_ms": 0.12174999574199319,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r48",
+   "kind": "seed",
+   "client_latency_ms": 156.19949999381788,
+   "server_latency_ms": 155.04949999740347,
+   "queue_ms": 0.10416601435281336,
+   "generated_tokens": 13,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r49",
+   "kind": "seed",
+   "client_latency_ms": 374.0492500073742,
+   "server_latency_ms": 372.89412500103936,
+   "queue_ms": 0.10433400166220963,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r50",
+   "kind": "seed",
+   "client_latency_ms": 371.82637499063276,
+   "server_latency_ms": 370.65729199093767,
+   "queue_ms": 0.10758399730548263,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r51",
+   "kind": "seed",
+   "client_latency_ms": 373.83324999245815,
+   "server_latency_ms": 372.6743329898454,
+   "queue_ms": 0.13104200479574502,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r52",
+   "kind": "seed",
+   "client_latency_ms": 398.26825002091937,
+   "server_latency_ms": 397.0823750132695,
+   "queue_ms": 0.11683400953188539,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r53",
+   "kind": "seed",
+   "client_latency_ms": 367.9097079730127,
+   "server_latency_ms": 366.68041700613685,
+   "queue_ms": 0.1003340003080666,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r54",
+   "kind": "seed",
+   "client_latency_ms": 376.5755830099806,
+   "server_latency_ms": 375.375042000087,
+   "queue_ms": 0.12549999519251287,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r55",
+   "kind": "seed",
+   "client_latency_ms": 372.21408300683834,
+   "server_latency_ms": 371.0363749996759,
+   "queue_ms": 0.1000420015770942,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r56",
+   "kind": "seed",
+   "client_latency_ms": 379.4019579945598,
+   "server_latency_ms": 378.20133302011527,
+   "queue_ms": 0.11704201460815966,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r57",
+   "kind": "seed",
+   "client_latency_ms": 371.7932909785304,
+   "server_latency_ms": 370.6347909756005,
+   "queue_ms": 0.10812497930601239,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r58",
+   "kind": "seed",
+   "client_latency_ms": 388.5068339877762,
+   "server_latency_ms": 387.2711250151042,
+   "queue_ms": 0.10400000610388815,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r59",
+   "kind": "seed",
+   "client_latency_ms": 374.3288329860661,
+   "server_latency_ms": 373.08079199283384,
+   "queue_ms": 0.10754200047813356,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r60",
+   "kind": "seed",
+   "client_latency_ms": 361.21762500260957,
+   "server_latency_ms": 360.04379199584946,
+   "queue_ms": 0.09862499427981675,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r61",
+   "kind": "seed",
+   "client_latency_ms": 362.4447920010425,
+   "server_latency_ms": 361.2744999991264,
+   "queue_ms": 0.09695798507891595,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r62",
+   "kind": "seed",
+   "client_latency_ms": 370.9697499871254,
+   "server_latency_ms": 369.8143330111634,
+   "queue_ms": 0.11833300231955945,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r63",
+   "kind": "seed",
+   "client_latency_ms": 386.71516699832864,
+   "server_latency_ms": 385.48933298443444,
+   "queue_ms": 0.104957987787202,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r64",
+   "kind": "seed",
+   "client_latency_ms": 383.03241701214574,
+   "server_latency_ms": 381.6263340122532,
+   "queue_ms": 0.11570900096558034,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r65",
+   "kind": "seed",
+   "client_latency_ms": 404.6669999952428,
+   "server_latency_ms": 402.9573339794297,
+   "queue_ms": 0.15783400158397853,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r66",
+   "kind": "seed",
+   "client_latency_ms": 361.0200409893878,
+   "server_latency_ms": 359.8055419861339,
+   "queue_ms": 0.10449998080730438,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r67",
+   "kind": "seed",
+   "client_latency_ms": 359.44654198829085,
+   "server_latency_ms": 358.2696660014335,
+   "queue_ms": 0.09200000204145908,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r68",
+   "kind": "seed",
+   "client_latency_ms": 360.47354197944514,
+   "server_latency_ms": 359.3052080250345,
+   "queue_ms": 0.09524999768473208,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r69",
+   "kind": "seed",
+   "client_latency_ms": 372.69637497956865,
+   "server_latency_ms": 371.52004201197997,
+   "queue_ms": 0.09575000149197876,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r70",
+   "kind": "seed",
+   "client_latency_ms": 377.44345801183954,
+   "server_latency_ms": 376.25349999871105,
+   "queue_ms": 0.11354201706126332,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r71",
+   "kind": "seed",
+   "client_latency_ms": 371.46075000055134,
+   "server_latency_ms": 370.27350001153536,
+   "queue_ms": 0.10025000665336847,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r72",
+   "kind": "seed",
+   "client_latency_ms": 361.36520898435265,
+   "server_latency_ms": 360.1504160033073,
+   "queue_ms": 0.10108298738487065,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r73",
+   "kind": "seed",
+   "client_latency_ms": 371.4692079811357,
+   "server_latency_ms": 370.3113340015989,
+   "queue_ms": 0.09950000094249845,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r74",
+   "kind": "seed",
+   "client_latency_ms": 369.4154160039034,
+   "server_latency_ms": 368.25820899684913,
+   "queue_ms": 0.09983399650081992,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r75",
+   "kind": "seed",
+   "client_latency_ms": 370.08070800220594,
+   "server_latency_ms": 368.94595899502747,
+   "queue_ms": 0.09625000529922545,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r76",
+   "kind": "seed",
+   "client_latency_ms": 389.4286669965368,
+   "server_latency_ms": 388.28137499513105,
+   "queue_ms": 0.11208400246687233,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r77",
+   "kind": "seed",
+   "client_latency_ms": 374.77079199743457,
+   "server_latency_ms": 373.597666999558,
+   "queue_ms": 0.10404200293123722,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r78",
+   "kind": "seed",
+   "client_latency_ms": 372.03225001576357,
+   "server_latency_ms": 370.9113330114633,
+   "queue_ms": 0.08945801528170705,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r79",
+   "kind": "seed",
+   "client_latency_ms": 377.61037499876693,
+   "server_latency_ms": 376.4842080126982,
+   "queue_ms": 0.10445801308378577,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r80",
+   "kind": "seed",
+   "client_latency_ms": 369.2305829899851,
+   "server_latency_ms": 368.0650420137681,
+   "queue_ms": 0.09662500815466046,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r81",
+   "kind": "seed",
+   "client_latency_ms": 370.9929999895394,
+   "server_latency_ms": 369.85979197197594,
+   "queue_ms": 0.09287497960031033,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r82",
+   "kind": "seed",
+   "client_latency_ms": 373.82479099323973,
+   "server_latency_ms": 372.7047919819597,
+   "queue_ms": 0.09458299609832466,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r83",
+   "kind": "seed",
+   "client_latency_ms": 90.53870898787864,
+   "server_latency_ms": 89.41616598167457,
+   "queue_ms": 0.09229098213836551,
+   "generated_tokens": 7,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r84",
+   "kind": "seed",
+   "client_latency_ms": 364.54737500753254,
+   "server_latency_ms": 363.36329201003537,
+   "queue_ms": 0.09620800847187638,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r85",
+   "kind": "seed",
+   "client_latency_ms": 371.0797090025153,
+   "server_latency_ms": 369.9111249879934,
+   "queue_ms": 0.10129099246114492,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r86",
+   "kind": "seed",
+   "client_latency_ms": 368.4519160015043,
+   "server_latency_ms": 367.32729099458084,
+   "queue_ms": 0.08850000449456275,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r87",
+   "kind": "seed",
+   "client_latency_ms": 369.5403329911642,
+   "server_latency_ms": 368.37266699876636,
+   "queue_ms": 0.08970798808149993,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r88",
+   "kind": "seed",
+   "client_latency_ms": 375.85433397907764,
+   "server_latency_ms": 374.66741699608974,
+   "queue_ms": 0.11066699516959488,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r89",
+   "kind": "seed",
+   "client_latency_ms": 369.3992499902379,
+   "server_latency_ms": 368.2222500210628,
+   "queue_ms": 0.09804102592170238,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r90",
+   "kind": "seed",
+   "client_latency_ms": 244.88266700063832,
+   "server_latency_ms": 243.77454101340845,
+   "queue_ms": 0.10441598715260625,
+   "generated_tokens": 21,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r91",
+   "kind": "seed",
+   "client_latency_ms": 371.1147090070881,
+   "server_latency_ms": 369.9395000003278,
+   "queue_ms": 0.10008399840444326,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r92",
+   "kind": "seed",
+   "client_latency_ms": 406.5768330183346,
+   "server_latency_ms": 405.42766702128574,
+   "queue_ms": 0.16475000302307308,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r93",
+   "kind": "seed",
+   "client_latency_ms": 373.4654579893686,
+   "server_latency_ms": 372.33904100139625,
+   "queue_ms": 0.10520798969082534,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r94",
+   "kind": "seed",
+   "client_latency_ms": 370.5104590044357,
+   "server_latency_ms": 369.37287502223626,
+   "queue_ms": 0.09400001727044582,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r95",
+   "kind": "seed",
+   "client_latency_ms": 406.09195799333975,
+   "server_latency_ms": 404.88570800516754,
+   "queue_ms": 0.14191598165780306,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r96",
+   "kind": "seed",
+   "client_latency_ms": 373.59999999171123,
+   "server_latency_ms": 372.3921249911655,
+   "queue_ms": 0.10075001046061516,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r97",
+   "kind": "seed",
+   "client_latency_ms": 359.1082089988049,
+   "server_latency_ms": 357.9263749998063,
+   "queue_ms": 0.09350001346319914,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r98",
+   "kind": "seed",
+   "client_latency_ms": 391.87891699839383,
+   "server_latency_ms": 390.69279201794416,
+   "queue_ms": 0.11087500024586916,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r99",
+   "kind": "seed",
+   "client_latency_ms": 375.490834005177,
+   "server_latency_ms": 374.19783300720155,
+   "queue_ms": 0.10850001126527786,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r100",
+   "kind": "new",
+   "client_latency_ms": 359.13650001748465,
+   "server_latency_ms": 357.89016701164655,
+   "queue_ms": 0.09600000339560211,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r101",
+   "kind": "duplicate",
+   "client_latency_ms": 386.50700001744553,
+   "server_latency_ms": 385.2637080126442,
+   "queue_ms": 0.1042500080075115,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r102",
+   "kind": "new",
+   "client_latency_ms": 369.32487500598654,
+   "server_latency_ms": 368.1016250047833,
+   "queue_ms": 0.10379101149737835,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r103",
+   "kind": "duplicate",
+   "client_latency_ms": 377.1755410125479,
+   "server_latency_ms": 375.9741249959916,
+   "queue_ms": 0.10637499508447945,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r104",
+   "kind": "duplicate",
+   "client_latency_ms": 368.4102089900989,
+   "server_latency_ms": 367.23129198071547,
+   "queue_ms": 0.09824999142438173,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r105",
+   "kind": "duplicate",
+   "client_latency_ms": 369.7016670193989,
+   "server_latency_ms": 368.5418750101235,
+   "queue_ms": 0.09549999958835542,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r106",
+   "kind": "new",
+   "client_latency_ms": 376.55775001621805,
+   "server_latency_ms": 375.38416701136157,
+   "queue_ms": 0.11537500540725887,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r107",
+   "kind": "duplicate",
+   "client_latency_ms": 369.06737499521114,
+   "server_latency_ms": 367.9613750136923,
+   "queue_ms": 0.0881669984664768,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r108",
+   "kind": "duplicate",
+   "client_latency_ms": 370.42462499812245,
+   "server_latency_ms": 369.286374974763,
+   "queue_ms": 0.08324999362230301,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r109",
+   "kind": "new",
+   "client_latency_ms": 374.67433299752884,
+   "server_latency_ms": 373.5434170230292,
+   "queue_ms": 0.10087501141242683,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r110",
+   "kind": "new",
+   "client_latency_ms": 393.167333008023,
+   "server_latency_ms": 392.00920797884464,
+   "queue_ms": 0.11229197843931615,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r111",
+   "kind": "duplicate",
+   "client_latency_ms": 374.55629199394025,
+   "server_latency_ms": 373.39795799925923,
+   "queue_ms": 0.09104199125431478,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r112",
+   "kind": "duplicate",
+   "client_latency_ms": 254.11308300681412,
+   "server_latency_ms": 252.94241597293876,
+   "queue_ms": 0.13524998212233186,
+   "generated_tokens": 18,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r113",
+   "kind": "new",
+   "client_latency_ms": 359.40354198100977,
+   "server_latency_ms": 358.1799159874208,
+   "queue_ms": 0.0963329803198576,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r114",
+   "kind": "duplicate",
+   "client_latency_ms": 371.85229200986214,
+   "server_latency_ms": 370.6846669956576,
+   "queue_ms": 0.09616700117476285,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r115",
+   "kind": "new",
+   "client_latency_ms": 373.50650000735186,
+   "server_latency_ms": 372.34149998403154,
+   "queue_ms": 0.1016249880194664,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r116",
+   "kind": "new",
+   "client_latency_ms": 388.54608399560675,
+   "server_latency_ms": 387.356584018562,
+   "queue_ms": 0.11158399865962565,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r117",
+   "kind": "new",
+   "client_latency_ms": 374.0225000074133,
+   "server_latency_ms": 372.78691699611954,
+   "queue_ms": 0.11866699787788093,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r118",
+   "kind": "duplicate",
+   "client_latency_ms": 406.48687499924563,
+   "server_latency_ms": 405.2396249899175,
+   "queue_ms": 0.12708298163488507,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r119",
+   "kind": "new",
+   "client_latency_ms": 390.3300410020165,
+   "server_latency_ms": 389.1297499940265,
+   "queue_ms": 0.12112499098293483,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r120",
+   "kind": "duplicate",
+   "client_latency_ms": 368.8898750115186,
+   "server_latency_ms": 367.6795409992337,
+   "queue_ms": 0.09541600593365729,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r121",
+   "kind": "new",
+   "client_latency_ms": 391.57229202101007,
+   "server_latency_ms": 390.37179201841354,
+   "queue_ms": 0.13525001122616231,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r122",
+   "kind": "new",
+   "client_latency_ms": 384.8363329889253,
+   "server_latency_ms": 383.64920899039134,
+   "queue_ms": 0.1264589955098927,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r123",
+   "kind": "duplicate",
+   "client_latency_ms": 373.56258399086073,
+   "server_latency_ms": 372.411040996667,
+   "queue_ms": 0.1084580144379288,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r124",
+   "kind": "new",
+   "client_latency_ms": 111.83908299426548,
+   "server_latency_ms": 110.71637499844655,
+   "queue_ms": 0.09654200403019786,
+   "generated_tokens": 9,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r125",
+   "kind": "duplicate",
+   "client_latency_ms": 359.1863750189077,
+   "server_latency_ms": 357.98462500679307,
+   "queue_ms": 0.09004201274365187,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r126",
+   "kind": "new",
+   "client_latency_ms": 360.1086250273511,
+   "server_latency_ms": 358.945957996184,
+   "queue_ms": 0.09658298222348094,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r127",
+   "kind": "new",
+   "client_latency_ms": 430.50504199345596,
+   "server_latency_ms": 429.33783400803804,
+   "queue_ms": 0.1646250020712614,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r128",
+   "kind": "new",
+   "client_latency_ms": 358.63716702442616,
+   "server_latency_ms": 357.4514579959214,
+   "queue_ms": 0.09629098349250853,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r129",
+   "kind": "new",
+   "client_latency_ms": 376.3687910104636,
+   "server_latency_ms": 375.2166249905713,
+   "queue_ms": 0.10533299064263701,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r130",
+   "kind": "new",
+   "client_latency_ms": 356.8039999809116,
+   "server_latency_ms": 355.63199999160133,
+   "queue_ms": 0.11170798097737134,
+   "generated_tokens": 30,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r131",
+   "kind": "duplicate",
+   "client_latency_ms": 374.6731669816654,
+   "server_latency_ms": 373.505750001641,
+   "queue_ms": 0.10445897351019084,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r132",
+   "kind": "duplicate",
+   "client_latency_ms": 377.180249983212,
+   "server_latency_ms": 376.0103340027854,
+   "queue_ms": 0.10545898112468421,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r133",
+   "kind": "duplicate",
+   "client_latency_ms": 370.03820901736617,
+   "server_latency_ms": 368.8346669950988,
+   "queue_ms": 0.09941699681803584,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r134",
+   "kind": "duplicate",
+   "client_latency_ms": 359.62079200544395,
+   "server_latency_ms": 358.45695799798705,
+   "queue_ms": 0.08508298196829855,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r135",
+   "kind": "duplicate",
+   "client_latency_ms": 359.7458330041263,
+   "server_latency_ms": 358.60670800320804,
+   "queue_ms": 0.08637501741759479,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r136",
+   "kind": "new",
+   "client_latency_ms": 203.94162498996593,
+   "server_latency_ms": 202.79508299427107,
+   "queue_ms": 0.1384579809382558,
+   "generated_tokens": 15,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r137",
+   "kind": "new",
+   "client_latency_ms": 422.55470901727676,
+   "server_latency_ms": 421.314875013195,
+   "queue_ms": 0.14362498768605292,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r138",
+   "kind": "duplicate",
+   "client_latency_ms": 370.00504101160914,
+   "server_latency_ms": 368.8483330188319,
+   "queue_ms": 0.09937499999068677,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r139",
+   "kind": "duplicate",
+   "client_latency_ms": 383.6731659830548,
+   "server_latency_ms": 382.46625001193024,
+   "queue_ms": 0.09341700933873653,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r140",
+   "kind": "duplicate",
+   "client_latency_ms": 368.62233400461264,
+   "server_latency_ms": 367.3844589793589,
+   "queue_ms": 0.09733400656841695,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r141",
+   "kind": "new",
+   "client_latency_ms": 370.27191699598916,
+   "server_latency_ms": 369.04074999620207,
+   "queue_ms": 0.10904099326580763,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r142",
+   "kind": "new",
+   "client_latency_ms": 211.76358297816478,
+   "server_latency_ms": 210.57787499739788,
+   "queue_ms": 0.11300001642666757,
+   "generated_tokens": 18,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r143",
+   "kind": "new",
+   "client_latency_ms": 384.56829098868184,
+   "server_latency_ms": 383.37995801703073,
+   "queue_ms": 0.11566700413823128,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r144",
+   "kind": "duplicate",
+   "client_latency_ms": 368.3127909898758,
+   "server_latency_ms": 367.1392500109505,
+   "queue_ms": 0.09683298412710428,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r145",
+   "kind": "duplicate",
+   "client_latency_ms": 361.27295799087733,
+   "server_latency_ms": 360.1097499777097,
+   "queue_ms": 0.0815840030554682,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r146",
+   "kind": "new",
+   "client_latency_ms": 380.9695410018321,
+   "server_latency_ms": 379.7564580163453,
+   "queue_ms": 0.11054100468754768,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r147",
+   "kind": "new",
+   "client_latency_ms": 386.48566699703224,
+   "server_latency_ms": 385.2806659997441,
+   "queue_ms": 0.12350000906735659,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r148",
+   "kind": "duplicate",
+   "client_latency_ms": 374.49499999638647,
+   "server_latency_ms": 373.29912499990314,
+   "queue_ms": 0.09933399269357324,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r149",
+   "kind": "new",
+   "client_latency_ms": 431.0446250019595,
+   "server_latency_ms": 429.84479101141915,
+   "queue_ms": 0.1561660028528422,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r150",
+   "kind": "new",
+   "client_latency_ms": 371.7240420228336,
+   "server_latency_ms": 370.51949999295175,
+   "queue_ms": 0.10133400792255998,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r151",
+   "kind": "new",
+   "client_latency_ms": 369.7963340091519,
+   "server_latency_ms": 368.59470800845884,
+   "queue_ms": 0.09170800331048667,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r152",
+   "kind": "duplicate",
+   "client_latency_ms": 372.82333298935555,
+   "server_latency_ms": 371.65062499116175,
+   "queue_ms": 0.09424999007023871,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r153",
+   "kind": "new",
+   "client_latency_ms": 377.32045899610966,
+   "server_latency_ms": 376.1722499912139,
+   "queue_ms": 0.11441600508987904,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r154",
+   "kind": "new",
+   "client_latency_ms": 370.4411250073463,
+   "server_latency_ms": 369.28049998823553,
+   "queue_ms": 0.09912499808706343,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r155",
+   "kind": "new",
+   "client_latency_ms": 210.11749998433515,
+   "server_latency_ms": 208.9148329978343,
+   "queue_ms": 0.1332910032942891,
+   "generated_tokens": 17,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r156",
+   "kind": "duplicate",
+   "client_latency_ms": 372.40249998285435,
+   "server_latency_ms": 371.25629201182164,
+   "queue_ms": 0.09225000394508243,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r157",
+   "kind": "new",
+   "client_latency_ms": 372.37050000112504,
+   "server_latency_ms": 371.21870898408815,
+   "queue_ms": 0.10383399785496294,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r158",
+   "kind": "duplicate",
+   "client_latency_ms": 321.78499997826293,
+   "server_latency_ms": 320.6254999968223,
+   "queue_ms": 0.08991602226160467,
+   "generated_tokens": 28,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r159",
+   "kind": "new",
+   "client_latency_ms": 377.86891698488034,
+   "server_latency_ms": 376.71254100860097,
+   "queue_ms": 0.10658300016075373,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r160",
+   "kind": "new",
+   "client_latency_ms": 373.819917003857,
+   "server_latency_ms": 372.65366700012237,
+   "queue_ms": 0.123792007798329,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r161",
+   "kind": "new",
+   "client_latency_ms": 372.9856669961009,
+   "server_latency_ms": 371.73975000041537,
+   "queue_ms": 0.10758399730548263,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r162",
+   "kind": "duplicate",
+   "client_latency_ms": 390.0940829771571,
+   "server_latency_ms": 388.96895898506045,
+   "queue_ms": 0.11579200509004295,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r163",
+   "kind": "new",
+   "client_latency_ms": 370.97808299586177,
+   "server_latency_ms": 369.85179100884125,
+   "queue_ms": 0.10200001997873187,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r164",
+   "kind": "new",
+   "client_latency_ms": 375.75924998964183,
+   "server_latency_ms": 374.59558399859816,
+   "queue_ms": 0.10520900832489133,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r165",
+   "kind": "new",
+   "client_latency_ms": 383.83449998218566,
+   "server_latency_ms": 382.5938749941997,
+   "queue_ms": 0.11312498827464879,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r166",
+   "kind": "new",
+   "client_latency_ms": 385.52849998814054,
+   "server_latency_ms": 384.3032910081092,
+   "queue_ms": 0.10579099762253463,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r167",
+   "kind": "new",
+   "client_latency_ms": 360.14304199488834,
+   "server_latency_ms": 358.9276660059113,
+   "queue_ms": 0.0992499990388751,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r168",
+   "kind": "new",
+   "client_latency_ms": 423.28537499997765,
+   "server_latency_ms": 422.0520830131136,
+   "queue_ms": 0.1475409953854978,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r169",
+   "kind": "duplicate",
+   "client_latency_ms": 373.7227499950677,
+   "server_latency_ms": 372.51104100141674,
+   "queue_ms": 0.09558300371281803,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r170",
+   "kind": "new",
+   "client_latency_ms": 360.7098339998629,
+   "server_latency_ms": 359.53800001880154,
+   "queue_ms": 0.09745900752022862,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r171",
+   "kind": "new",
+   "client_latency_ms": 368.6708750028629,
+   "server_latency_ms": 367.52204201184213,
+   "queue_ms": 0.1385000068694353,
+   "generated_tokens": 29,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r172",
+   "kind": "new",
+   "client_latency_ms": 384.74479102296755,
+   "server_latency_ms": 383.58116601011716,
+   "queue_ms": 0.1359160232823342,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r173",
+   "kind": "duplicate",
+   "client_latency_ms": 395.33058399683796,
+   "server_latency_ms": 394.12416599225253,
+   "queue_ms": 0.10754101094789803,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r174",
+   "kind": "duplicate",
+   "client_latency_ms": 359.9298339977395,
+   "server_latency_ms": 358.7372920010239,
+   "queue_ms": 0.09783299174159765,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r175",
+   "kind": "duplicate",
+   "client_latency_ms": 358.99262499879114,
+   "server_latency_ms": 357.8090420051012,
+   "queue_ms": 0.09095898712985218,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r176",
+   "kind": "duplicate",
+   "client_latency_ms": 188.1402919825632,
+   "server_latency_ms": 186.92529102554545,
+   "queue_ms": 0.09404102456755936,
+   "generated_tokens": 16,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r177",
+   "kind": "duplicate",
+   "client_latency_ms": 384.49562501045875,
+   "server_latency_ms": 383.34325002506375,
+   "queue_ms": 0.10991701856255531,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r178",
+   "kind": "duplicate",
+   "client_latency_ms": 372.67108299420215,
+   "server_latency_ms": 371.5080000110902,
+   "queue_ms": 0.0940409954637289,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r179",
+   "kind": "duplicate",
+   "client_latency_ms": 369.37787500210106,
+   "server_latency_ms": 368.1838750198949,
+   "queue_ms": 0.09508299990557134,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r180",
+   "kind": "duplicate",
+   "client_latency_ms": 374.4977920141537,
+   "server_latency_ms": 373.31216598977335,
+   "queue_ms": 0.10987499263137579,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r181",
+   "kind": "duplicate",
+   "client_latency_ms": 387.5627499946859,
+   "server_latency_ms": 386.33083301829174,
+   "queue_ms": 0.11558301048353314,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r182",
+   "kind": "new",
+   "client_latency_ms": 375.15899998834357,
+   "server_latency_ms": 373.9155410148669,
+   "queue_ms": 0.11687501682899892,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r183",
+   "kind": "new",
+   "client_latency_ms": 374.02887499774806,
+   "server_latency_ms": 372.85412501660176,
+   "queue_ms": 0.10312499944120646,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r184",
+   "kind": "duplicate",
+   "client_latency_ms": 380.1995839748997,
+   "server_latency_ms": 378.944790980313,
+   "queue_ms": 0.09887499618344009,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r185",
+   "kind": "duplicate",
+   "client_latency_ms": 375.0789169862401,
+   "server_latency_ms": 373.78987501142547,
+   "queue_ms": 0.09491702076047659,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r186",
+   "kind": "duplicate",
+   "client_latency_ms": 369.7534999810159,
+   "server_latency_ms": 368.5380420065485,
+   "queue_ms": 0.09783299174159765,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r187",
+   "kind": "new",
+   "client_latency_ms": 373.7705840030685,
+   "server_latency_ms": 372.58125000516884,
+   "queue_ms": 0.12004200834780931,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r188",
+   "kind": "duplicate",
+   "client_latency_ms": 402.13329100515693,
+   "server_latency_ms": 400.99491699947976,
+   "queue_ms": 0.12754200724884868,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r189",
+   "kind": "duplicate",
+   "client_latency_ms": 391.68954198248684,
+   "server_latency_ms": 390.5191669764463,
+   "queue_ms": 0.11604197788983583,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r190",
+   "kind": "new",
+   "client_latency_ms": 359.10274999332614,
+   "server_latency_ms": 357.91704201255925,
+   "queue_ms": 0.11270900722593069,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r191",
+   "kind": "new",
+   "client_latency_ms": 372.6965000096243,
+   "server_latency_ms": 371.5304999786895,
+   "queue_ms": 0.1084999821614474,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r192",
+   "kind": "duplicate",
+   "client_latency_ms": 382.56683299550787,
+   "server_latency_ms": 381.3801250071265,
+   "queue_ms": 0.09416701504960656,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r193",
+   "kind": "duplicate",
+   "client_latency_ms": 377.74287498905323,
+   "server_latency_ms": 376.517500000773,
+   "queue_ms": 0.1262500009033829,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r194",
+   "kind": "new",
+   "client_latency_ms": 372.9742910072673,
+   "server_latency_ms": 371.8043749977369,
+   "queue_ms": 0.11475000064820051,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r195",
+   "kind": "duplicate",
+   "client_latency_ms": 369.9011669959873,
+   "server_latency_ms": 368.70650001219474,
+   "queue_ms": 0.09912499808706343,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r196",
+   "kind": "duplicate",
+   "client_latency_ms": 370.5452920112293,
+   "server_latency_ms": 369.37604201375507,
+   "queue_ms": 0.09558402234688401,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r197",
+   "kind": "duplicate",
+   "client_latency_ms": 371.4170420134906,
+   "server_latency_ms": 370.2558339864481,
+   "queue_ms": 0.09166699601337314,
+   "generated_tokens": 32,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r198",
+   "kind": "duplicate",
+   "client_latency_ms": 241.0201659949962,
+   "server_latency_ms": 239.8350000148639,
+   "queue_ms": 0.10566602577455342,
+   "generated_tokens": 19,
+   "cache_hit": false,
+   "similarity": null
+  },
+  {
+   "id": "r199",
+   "kind": "duplicate",
+   "client_latency_ms": 335.87770801386796,
+   "server_latency_ms": 334.6514170116279,
+   "queue_ms": 0.08437500218860805,
+   "generated_tokens": 30,
+   "cache_hit": false,
+   "similarity": null
+  }
+ ]
+}

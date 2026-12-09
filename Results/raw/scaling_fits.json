@@ -1,0 +1,93 @@
+{
+ "gpu_cost_per_hour": 0.5,
+ "fits": {
+  "baseline": {
+   "n": 3,
+   "bytes_per_param": 3.83640368407418,
+   "mem_intercept_gb": 0.7905437170141565,
+   "latency_exponent": 0.9401287129077274,
+   "latency_log_r2": 0.9999909709101849
+  },
+  "int8": {
+   "n": 4,
+   "bytes_per_param": 1.05870320600153,
+   "mem_intercept_gb": 0.20860194704741186,
+   "latency_exponent": -0.01893406769774503,
+   "latency_log_r2": 0.012946934786584041
+  }
+ },
+ "sla": [
+  {
+   "sla_p99_s": 2.0,
+   "model": "opt-1.3b",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 2.36
+  },
+  {
+   "sla_p99_s": 2.0,
+   "model": "opt-2.7b",
+   "best_precision": null,
+   "cost_per_1m_tokens": null
+  },
+  {
+   "sla_p99_s": 2.0,
+   "model": "phi-2",
+   "best_precision": null,
+   "cost_per_1m_tokens": null
+  },
+  {
+   "sla_p99_s": 2.0,
+   "model": "Mistral-7B",
+   "best_precision": null,
+   "cost_per_1m_tokens": null
+  },
+  {
+   "sla_p99_s": 3.5,
+   "model": "opt-1.3b",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 2.36
+  },
+  {
+   "sla_p99_s": 3.5,
+   "model": "opt-2.7b",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 4.53
+  },
+  {
+   "sla_p99_s": 3.5,
+   "model": "phi-2",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 4.8
+  },
+  {
+   "sla_p99_s": 3.5,
+   "model": "Mistral-7B",
+   "best_precision": "int8",
+   "cost_per_1m_tokens": 11.69
+  },
+  {
+   "sla_p99_s": 5.0,
+   "model": "opt-1.3b",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 2.36
+  },
+  {
+   "sla_p99_s": 5.0,
+   "model": "opt-2.7b",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 4.53
+  },
+  {
+   "sla_p99_s": 5.0,
+   "model": "phi-2",
+   "best_precision": "baseline",
+   "cost_per_1m_tokens": 4.8
+  },
+  {
+   "sla_p99_s": 5.0,
+   "model": "Mistral-7B",
+   "best_precision": "int8",
+   "cost_per_1m_tokens": 11.69
+  }
+ ]
+}

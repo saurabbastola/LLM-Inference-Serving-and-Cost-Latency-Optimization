@@ -1,0 +1,4 @@
+model,params_m,fp32_weight_mb,int8_weight_mb,memory_reduction,fp32_tokens_per_s,int8_tokens_per_s,speedup,fp32_ppl,int8_ppl,ppl_shift,rougeL_mean,rougeL_p10,cosine_mean,cosine_p10,exact_match
+facebook/opt-125m,125.2,501,285.1,0.431,177.2,178.5,1.007,41.95,44.09,0.05108,0.5205,0.219,0.8108,0.6232,0.075
+facebook/opt-350m,331.2,1325,441.9,0.6665,71.91,78.04,1.085,33.35,33.92,0.01715,0.4575,0.1211,0.8018,0.5969,0.075
+facebook/opt-1.3b,1316,5263,1743,0.6689,21.4,36.36,1.699,21.67,22.6,0.04292,0.3649,0.1375,0.7648,0.5267,0.05

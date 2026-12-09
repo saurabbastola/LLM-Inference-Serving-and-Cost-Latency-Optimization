@@ -1,0 +1,608 @@
+{
+ "facebook/opt-125m": [
+  {
+   "prompt": "Where can I get a free website?",
+   "fp32": "\n\nI am a web developer and I am looking for a free website. I am looking for a free website. I am looking for a free website. I am looking for a free website. I am looking for a free website.",
+   "int8": "\nI'm not sure if you can get a free website, but I can get a free website.  I'm not sure if you can get a free website, but I can get a free website.  I'm not sure if"
+  },
+  {
+   "prompt": "Is time travel possible through cosmic strings?",
+   "fp32": "\n\nThe universe is a vast, vast, vast universe. It is a vast, vast universe. It is a vast, vast universe. It is a vast, vast universe. It is a vast, vast universe. It is a",
+   "int8": "\n\nThe universe is a vast, vast, vast universe. It is a vast, vast, vast universe. It is a vast, vast universe. It is a vast, vast universe. It is a vast, vast universe. It"
+  },
+  {
+   "prompt": "What are reviews for Starting Strength?",
+   "fp32": "\n\nStarting Strength is a program that is designed to help you build muscle and build strength. It is a program that is designed to help you build muscle and build strength. It is a program that is designed to help you build muscle and",
+   "int8": "\n\nI have been using Starting Strength for a while now and I have been using it for a while now. I have been using it for a while now and I have been using it for a while now. I have been using it"
+  },
+  {
+   "prompt": "What's the difference between an isle and an island?",
+   "fp32": "\nAn island is a place where you can live and work. An island is a place where you can live and work.\nI'm not sure what you mean by \"an island\" but I'm pretty sure that's what you mean",
+   "int8": "\nAn island is a place where you can go to explore the island.\nI'm not sure what you mean by \"an island\" but I'm pretty sure that's what you mean.\nAn island is a place where you can"
+  },
+  {
+   "prompt": "What are ways to make money online at home?",
+   "fp32": "\n\nThe internet is a great place to start. It\u2019s easy to find a job, and it\u2019s easy to find a job. But there are some things you can\u2019t do online.\n\nYou",
+   "int8": "\n\nThe internet is a great place to start. It\u2019s easy to find a good deal on a lot of things, but it\u2019s also a great place to start learning about the internet.\n\nThe internet is"
+  },
+  {
+   "prompt": "How will abolishing rs.500 and rs.1000 notes reduce corruption and identifying black money?",
+   "fp32": "\n\nThe government has announced that it will abolish rs.500 and rs.1000 notes. The government has announced that it will abolish rs.500 and rs.1000 notes. The government has announced that it will abolish rs.500 and",
+   "int8": "\n\nThe government has announced that it will abolish the Rs.500 and Rs.1000 notes, which were introduced in the last budget. The government has announced that it will abolish the Rs.500 and Rs.1000 notes, which were"
+  },
+  {
+   "prompt": "What is some legit online jobs for me to work at home?",
+   "fp32": "\nI'm not sure, but I'm sure there are some.",
+   "int8": "\nI'm not sure, but I'm sure there are some online jobs for you."
+  },
+  {
+   "prompt": "Are there any scientific reasons behind Hindu temples?",
+   "fp32": "\nI think it's because they are the only ones that have a temple.\nI think it's because they are the only ones that have a temple.\nI think it's because they are the only ones that have a temple.",
+   "int8": "\nI don't know, but I'm not sure. I don't know if there's any scientific reason behind Hindu temples."
+  },
+  {
+   "prompt": "What are the symptoms of being bipolar?",
+   "fp32": "\nI have bipolar disorder. I have been diagnosed with it. I have been diagnosed with it. I have been diagnosed with it. I have been diagnosed with it. I have been diagnosed with it. I have been diagnosed with it.",
+   "int8": "\nI'm bipolar. I'm not sure if it's just a mental illness or if it's just a physical illness. I'm not sure if it's just a mental illness or if it's just a physical illness. I'm not"
+  },
+  {
+   "prompt": "I used a fake email and phone number for Snapchat and I forgot my password how can I get it back?",
+   "fp32": "\nI'm not sure if you're being serious or not, but I'm pretty sure you're not.\nI'm not sure if you're being serious or not, but I'm pretty sure you're not.  I'm not",
+   "int8": "\nI don't know if you can get it back, but I'm sure you can get it back."
+  },
+  {
+   "prompt": "What day in your life did you consider to be the best day ever?",
+   "fp32": "\nI was the best day ever.",
+   "int8": "\nI was the best day ever.\nI was the best day ever.\nI was the best day ever.\nI was the best day ever.\nI was the best day ever.\nI was the best day ever."
+  },
+  {
+   "prompt": "How can I catch my husband cheating?",
+   "fp32": "\n\nI\u2019ve been married for almost 20 years and I\u2019ve never cheated on my husband. I\u2019ve never cheated on my husband. I\u2019ve never cheated on my husband. I\u2019ve never",
+   "int8": "\n\nI have a husband who is cheating on me. I have been married for almost a year now and I have been married for almost a year. I have been married for almost a year now and I have been married for almost a"
+  },
+  {
+   "prompt": "What is the best kitty photo have you ever snapped?",
+   "fp32": "\nI've taken a few, but I'm not sure if they're good enough to be posted here.",
+   "int8": "\nI've taken a few, but I'm not sure if they're good enough for you. I've taken a few, but I'm not sure if they're good enough for you. I've taken a few, but I'm"
+  },
+  {
+   "prompt": "What should I wear to my college's fresher party?",
+   "fp32": "\n\nI'm a college student and I'm looking for a new outfit to wear to my college's fresher party. I'm looking for a new outfit to wear to my college's fresher party. I'm looking for a new",
+   "int8": "\n\nI'm a college student, and I'm going to be attending a fresher party at my college's fresher party. I'm going to be attending a fresher party at my college's fresher party. I'm going"
+  },
+  {
+   "prompt": "How can I get a job on Quora?",
+   "fp32": "\n\nQuora is a free online community for people who want to learn more about the world of Quora. Quora is a free online community for people who want to learn more about the world of Quora. Quora is a",
+   "int8": "\n\nI have a question about Quora. I have been asked to answer a question about Quora. I have been asked to answer a question about Quora. I have been asked to answer a question about Quora. I have"
+  },
+  {
+   "prompt": "How do I become a great programmer?",
+   "fp32": "\n\nI\u2019m a programmer. I\u2019m a programmer. I\u2019m a programmer. I\u2019m a programmer. I\u2019m a programmer. I\u2019m a programmer. I\u2019m",
+   "int8": "\n\nI am a programmer. I am a programmer. I am a programmer. I am a programmer. I am a programmer. I am a programmer. I am a programmer. I am a programmer. I am a programmer. I"
+  },
+  {
+   "prompt": "Which are some best websites for mechanical engineering students?",
+   "fp32": "\n\nI\u2019m a mechanical engineering student and I\u2019m looking for a good website that will allow me to get a job in the mechanical engineering field. I\u2019m looking for a website that will allow me to get",
+   "int8": "\n\nI am a mechanical engineering student and I have been looking for a good website for a while now. I am looking for a website that is easy to use and easy to understand. I am looking for a website that is easy to"
+  },
+  {
+   "prompt": "What does it feel like for a women to have sex?",
+   "fp32": "\nIt feels like a woman to have sex with a man.\nI'm not sure if you're being sarcastic or not, but I think it's a pretty good thing that you're not a woman.\nI'm not a woman",
+   "int8": "\nI don't know, I feel like it's a lot of fun.\nI feel like it's a lot of fun.\nI feel like it's a lot of fun.\nI feel like it's a lot of fun"
+  },
+  {
+   "prompt": "What is the cut-off for KVPY exam( SA stream ) 2016 and when are the results declared?",
+   "fp32": "\nThe SA stream is on the 27th of September 2016. The SA stream is on the 28th of September 2016. The SA stream is on the 29th of September 2016. The SA stream is on the 30th of September 2016",
+   "int8": "\nThe SA exam is scheduled for April 16, 2016. The SA exam is scheduled for April 16, 2016. The SA exam is scheduled for April 16, 2016.\nThe SA exam is scheduled for April 16, 2016. The SA"
+  },
+  {
+   "prompt": "What is a new business to start with less investment?",
+   "fp32": "\n\nThe new business to start with less investment?\n\nThe new business to start with less investment?\n\nThe new business to start with less investment?\n\nThe new business to start with less investment?\n\nThe new",
+   "int8": "\n\nWhat is a new business to start with less investment?\n\nWhat is a new business to start with less investment?\n\nWhat is a new business to start with less investment?\n\nWhat is a new business to start"
+  },
+  {
+   "prompt": "What sort of economic impact would there be if Christmas was no more?",
+   "fp32": "\nI think it would be a lot more fun to have a Christmas without Christmas.\nI think it would be a lot more fun to have a Christmas without Christmas.\nI think it would be a lot more fun to have a Christmas",
+   "int8": "\nI don't know, I don't think it would be a big deal. I think it would be a good thing for the economy.\nI think it would be a good thing for the economy.\nI think it would be"
+  },
+  {
+   "prompt": "How can I hitchhike through Europe?",
+   "fp32": "\n\nI\u2019ve been hitchhiking in Europe for a few years now. I\u2019ve been in the UK for a few years now, and I\u2019ve been hitchhiking in Europe for a few years now",
+   "int8": "\n\nI\u2019ve been to Europe a few times and I\u2019ve never been able to hitchhike through Europe. I\u2019ve been to Europe a few times and I\u2019ve never been able to hitchh"
+  },
+  {
+   "prompt": "How can I have a successful long distance relationship?",
+   "fp32": "\n\nI have a long distance relationship with my husband. We have been together for over a year now. We have been married for over a year now. We have been married for over a year now. We have been married for over",
+   "int8": "\n\nI have a long distance relationship with my ex. I have been married for almost 20 years and we have been together for almost 20 years. I have been married for almost 20 years and we have been together for almost 20 years."
+  },
+  {
+   "prompt": "What is the best way to detect hidden cameras in my home?",
+   "fp32": "\n\nI have a camera in my home that I use to monitor my home. I have a camera in my home that I use to monitor my home. I have a camera in my home that I use to monitor my home. I",
+   "int8": "\n\nI have a camera in my home that I use to monitor my home. I have a camera in my home that I use to monitor my home. I have a camera in my home that I use to monitor my home. I"
+  },
+  {
+   "prompt": "How do you post a question on Quora?",
+   "fp32": "\nI'm not sure if it's a question or a comment. I'm just curious.\nI'm not sure if it's a question or a comment. I'm just curious.",
+   "int8": "\nI don't know how to post a question on Quora. I'm on mobile.\nI'm on mobile too."
+  },
+  {
+   "prompt": "Where can I get best legal support for property transaction in Sydney?",
+   "fp32": "\n\nI am a lawyer and I have been dealing with property transactions for over 20 years. I have been dealing with property transactions for over 20 years. I have been dealing with property transactions for over 20 years. I have been dealing with",
+   "int8": "\n\nI am a lawyer and I have been dealing with property transactions for over 20 years. I have been involved in property transactions for over 20 years and I have been involved in property transactions for over 20 years. I have been involved in"
+  },
+  {
+   "prompt": "What do people around the world typically wear to sleep?",
+   "fp32": "\nI wear a lot of clothes, but I don't wear a lot of shoes. I wear a lot of shoes, but I don't wear a lot of shoes. I wear a lot of shoes, but I don't wear a",
+   "int8": "\nI wear a pair of jeans and a pair of socks. I don't wear a pair of socks.\nI wear a pair of socks. I don't wear a pair of socks.\nI wear a pair of socks. I"
+  },
+  {
+   "prompt": "Is there anything good that Arvind Kejriwal has done in Delhi which is in his control till date?",
+   "fp32": "\nHe has been a good leader in Delhi for a long time. He has been a good leader in Delhi for a long time. He has been a good leader in Delhi for a long time. He has been a good leader in Delhi",
+   "int8": "\nHe has been a good leader in Delhi. He has been a good leader in Delhi. He has been a good leader in Delhi. He has been a good leader in Delhi. He has been a good leader in Delhi. He has"
+  },
+  {
+   "prompt": "Which is the best site for learning python?",
+   "fp32": "\n\nI am a beginner and I am looking for a good python site. I am looking for a python site that is easy to use and that is easy to learn. I am looking for a python site that is easy to use and",
+   "int8": "\n\nI am a beginner in python and I am looking for a good python site. I am looking for a python site that is easy to use and easy to learn. I am looking for a python site that is easy to use and"
+  },
+  {
+   "prompt": "What is the most irritating thing on Quora?",
+   "fp32": "\nI don't know, I don't think it's the most annoying thing on Quora. I think it's the fact that Quora is a place where people can ask questions and get answers.\nI don't know, I",
+   "int8": "\nI don't know, I don't know. I don't know what it is, but I don't know what it is. I don't know what it is, but I don't know what it is. I don't"
+  },
+  {
+   "prompt": "Why do we park on driveways and drive on parkways?",
+   "fp32": "\nBecause it's a public park.\nI'm not sure why you're getting downvoted. I'm not saying park on driveways are bad, but I'm saying that it's not a good idea to park on driveways",
+   "int8": "\nBecause it's a good way to get to work, and it's a good way to get to school.\nI'm not sure if you're being sarcastic or not, but I'm not sure if you're being sarcastic.\n"
+  },
+  {
+   "prompt": "Jim Morrison: What is so great about Jim Morrison?",
+   "fp32": "\nJim Morrison is a man of many talents. He is a man of many talents. He is a man of many talents. He is a man of many talents. He is a man of many talents. He is a man of many",
+   "int8": "\nJim Morrison is a great musician.\nJim Morrison is a great musician.\nJim Morrison is a great musician.\nJim Morrison is a great musician.\nJim Morrison is a great musician.\nJim Morrison is a great musician."
+  },
+  {
+   "prompt": "Donald Trump says he saw thousands cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?",
+   "fp32": "\n\nDonald Trump says he saw thousands cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?\n\nDonald Trump says he saw thousands cheering in New Jersey when the Twin Towers came",
+   "int8": "\nDonald Trump has said that he saw thousands of people cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?\nDonald Trump has said that he saw thousands of people cheering in New"
+  },
+  {
+   "prompt": "What opinion do IIM students have of Chetan Bhagat?",
+   "fp32": "\n\nI am a student of Chetan Bhagat. I have studied in the Indian Institute of Management, Bangalore. I have studied in the Indian Institute of Management, Bangalore. I have studied in the Indian Institute of Management, Bangalore",
+   "int8": "\n\nI am a student of IIM and I have been a student of IIM for a long time. I have been a student of IIM for a long time and I have been a student of IIM for a long time"
+  },
+  {
+   "prompt": "What are some modern arguments for the electoral college?",
+   "fp32": "\n\nThe electoral college is a system of voting by the states to determine the presidential election. It is a system that is based on the idea that the states should have the power to elect the president.\n\nThe electoral college is a",
+   "int8": "\n\nThe electoral college is a system of electoral college that is designed to give the president the power to nominate the president of the United States. The electoral college is a system of electoral college that is designed to give the president the power to"
+  },
+  {
+   "prompt": "How did the Mayan Civilisation predict that the world will end in 2012?",
+   "fp32": "\n\nThe Mayan Civilisation predicted that the world will end in 2012.\n\nThe Mayan Civilisation predicted that the world will end in 2012.\n\nThe Mayan Civilisation predicted that the world will end in 2012.",
+   "int8": "\n\nThe Mayan Civilisation predicted that the world will end in 2012.\n\nThe Mayan Civilisation predicted that the world will end in 2012.\n\nThe Mayan Civilisation predicted that the world will end in 2012."
+  },
+  {
+   "prompt": "How do I become rich?",
+   "fp32": "\n\nI\u2019m a student at the University of California, Berkeley, and I\u2019m currently working on a thesis on the \u201cHow to Become a Billionaire\u201d. I\u2019m currently working on a thesis",
+   "int8": "\n\nI have a lot of money, but I don\u2019t have a lot of time to spend on my hobbies. I have a lot of friends, but I don\u2019t have a lot of time to spend on my"
+  },
+  {
+   "prompt": "Who was the most influential artist of the 20th century?",
+   "fp32": "\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?",
+   "int8": "\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?\n\nThe most influential artist of the 20th century?"
+  },
+  {
+   "prompt": "How do I crack the IBPS PO exam?",
+   "fp32": "\n\nI have a question for you.\n\nI am a student in IBPS. I am studying IBPS PO exam. I am studying IBPS PO exam. I am studying IBPS PO exam. I am studying IBPS",
+   "int8": "\n\nI have a question for you. I have a question for you. I have a question for you. I have a question for you. I have a question for you. I have a question for you. I have a question"
+  },
+  {
+   "prompt": "How do I improve presence of mind?",
+   "fp32": "\n\nI have a question about the way I am perceived by others. I am a very sensitive person and I have a very sensitive mind. I have a very sensitive mind. I have a very sensitive mind. I have a very sensitive",
+   "int8": "\n\nI have a question about the way to improve presence of mind. I have a question about the way to improve presence of mind.\n\nI have a question about the way to improve presence of mind.\n\nI have a"
+  }
+ ],
+ "facebook/opt-350m": [
+  {
+   "prompt": "Where can I get a free website?",
+   "fp32": "\nI'm not sure, but I think you can get a free website from a website that is not a domain name.",
+   "int8": "\n\nI have a website that I want to sell. I have a website that I want to sell. I have a website that I want to sell. I have a website that I want to sell. I have a website that I"
+  },
+  {
+   "prompt": "Is time travel possible through cosmic strings?",
+   "fp32": "\n\nI have a question about time travel. I have a question about time travel through cosmic strings. I have a question about time travel through cosmic strings. I have a question about time travel through cosmic strings. I have a question about",
+   "int8": "\n\nThe universe is a very big place. It is a very big place. It is a very big place. It is a very big place. It is a very big place. It is a very big place. It is a"
+  },
+  {
+   "prompt": "What are reviews for Starting Strength?",
+   "fp32": "\n\nI have been using Starting Strength for about a month now and I have noticed that I am getting better results. I have been using the same program for about a month now and I have noticed that I am getting better results. I",
+   "int8": "\n\nI have been using Starting Strength for about a month now and I have been doing it for about a week now. I have been doing it for about a week now and I have been doing it for about a week now. I"
+  },
+  {
+   "prompt": "What's the difference between an isle and an island?",
+   "fp32": "\nAn island is a place where you can't go anywhere.\nI'm not sure if you're being sarcastic or not.\nI'm not being sarcastic.  I'm just saying that an island is a place where you can't",
+   "int8": "\nAn island is a place where you can go and do things.\nAn island is a place where you can go and do things.\nAn island is a place where you can go and do things.\nAn island is a place"
+  },
+  {
+   "prompt": "What are ways to make money online at home?",
+   "fp32": "\n\nHow to make money online at home?\n\nHow to make money online at home?\n\nHow to make money online at home?\n\nHow to make money online at home?\n\nHow to make money online at",
+   "int8": "\n\nIf you are looking for ways to make money online at home, you may be interested in the following tips.\n\n1. Create a website\n\nIf you are looking for ways to make money online at home, you may"
+  },
+  {
+   "prompt": "How will abolishing rs.500 and rs.1000 notes reduce corruption and identifying black money?",
+   "fp32": "\n\nThe Reserve Bank of India (RBI) has announced that it will abolish the Rs.500 and Rs.1000 notes. The RBI has also announced that it will abolish the Rs.500 and Rs.1000 notes.\n\n",
+   "int8": "\n\nThe Reserve Bank of India (RBI) has announced that it will abolish the Rs.500 and Rs.1000 notes. The RBI has also announced that it will introduce a new Rs.1000 note.\n\nThe RBI has"
+  },
+  {
+   "prompt": "What is some legit online jobs for me to work at home?",
+   "fp32": "\n\nI am a newbie to the online world. I have been working at home for the past few months. I have been working from home for the past few months. I have been working from home for the past few months.",
+   "int8": "\n\nI am a freelance writer and editor. I have been working as a freelance writer for the past 3 years. I have been working as a freelance writer for the past 3 years. I have been working as a freelance writer for the"
+  },
+  {
+   "prompt": "Are there any scientific reasons behind Hindu temples?",
+   "fp32": "\n\nThe Hindu religion is a religion of peace and harmony. It is a religion of love and compassion. It is a religion of love and compassion. It is a religion of love and compassion. It is a religion of love and compassion",
+   "int8": "\nI'm not sure, but I think it's because they are the only ones that have a temple in their name."
+  },
+  {
+   "prompt": "What are the symptoms of being bipolar?",
+   "fp32": "\n\nBipolar disorder is a mental disorder that affects the central nervous system. It is characterized by a lack of energy, mood swings, and a lack of motivation. It is a disorder that affects the central nervous system and can affect the",
+   "int8": "\n\nBipolar is a bipolar disorder that affects the central nervous system. It is characterized by a combination of mood swings, anxiety, and depression. It is a disorder that affects the central nervous system, and can be caused by a variety"
+  },
+  {
+   "prompt": "I used a fake email and phone number for Snapchat and I forgot my password how can I get it back?",
+   "fp32": "\nYou can't. You can't get it back.",
+   "int8": "\nYou can't. You can't get it back.\nI'm sorry I'm new to this. I'm not sure how to get it back.\nYou can't get it back. You can't get it back.\n"
+  },
+  {
+   "prompt": "What day in your life did you consider to be the best day ever?",
+   "fp32": "\nI think it was the day I got my first tattoo. I was in the hospital for a week and a half and I was so excited to get it done. I was so happy. I was so happy. I was so happy",
+   "int8": "\nI was in the middle of a long day at work. I was in the middle of a long day at work. I was in the middle of a long day at work. I was in the middle of a long day at work"
+  },
+  {
+   "prompt": "How can I catch my husband cheating?",
+   "fp32": "\n\nI have been married for over a year and I have been cheated on. I have been cheated on by my husband and I have been cheated on by my husband. I have been cheated on by my husband and I have been cheated",
+   "int8": "\n\nI am a single woman who has been married for over 10 years. I have a very good relationship with my husband. We have a good relationship with our children. We have a good relationship with our pets. We have a good"
+  },
+  {
+   "prompt": "What is the best kitty photo have you ever snapped?",
+   "fp32": "\nI have a few, but I'm not sure if I've ever taken a photo of a cat. I've always wanted to take a photo of a cat, but I'm not sure if I'd be able to get a good",
+   "int8": "\nI have a picture of my cat in a bathtub. I'm not sure if it's the best, but it's the best."
+  },
+  {
+   "prompt": "What should I wear to my college's fresher party?",
+   "fp32": "\n\nI'm a freshman in college and I'm looking for a dress that I can wear to my college's fresher party. I'm not sure what to wear, but I'm not sure what to wear. I'm not sure",
+   "int8": "\n\nI'm a senior in college and I'm looking for a dress to wear to my college's fresher party. I'm not sure what to wear. I'm not sure what to wear to my college's fresher party."
+  },
+  {
+   "prompt": "How can I get a job on Quora?",
+   "fp32": "\n\nI am a new Quora user and I am wondering how to get a job on Quora. I am a new user and I am wondering how to get a job on Quora. I am a new user and I am",
+   "int8": "\n\nQuora is a popular online community for people to discuss topics related to science, technology, engineering, and mathematics. Quora is a free online community for people to discuss topics related to science, technology, engineering, and mathematics."
+  },
+  {
+   "prompt": "How do I become a great programmer?",
+   "fp32": "\n\nI have a question about how to become a great programmer. I have a question about how to become a great programmer. I have a question about how to become a great programmer. I have a question about how to become a great",
+   "int8": "\n\nI have a question about how to become a great programmer. I have a question about how to become a great programmer. I have a question about how to become a great programmer. I have a question about how to become a great"
+  },
+  {
+   "prompt": "Which are some best websites for mechanical engineering students?",
+   "fp32": "\n\nMechanical engineering is a very important subject in the world. It is a very important subject in the world because it is a very important subject in the world. It is a very important subject in the world because it is a very",
+   "int8": "\n\nI am a mechanical engineering student and I am looking for some good websites for mechanical engineering students. I am looking for a website that has a good amount of information about mechanical engineering and also a good amount of information about mechanical engineering related"
+  },
+  {
+   "prompt": "What does it feel like for a women to have sex?",
+   "fp32": "\nI don't know, I'm not a woman. I'm a guy.",
+   "int8": "\nI don't know. I'm not a woman. I don't know what it feels like for a man to have sex. I don't know what it feels like for a woman to have sex. I don't know what it"
+  },
+  {
+   "prompt": "What is the cut-off for KVPY exam( SA stream ) 2016 and when are the results declared?",
+   "fp32": "\n\nKVPY exam 2016 is scheduled to be held on April 20, 2016. The results will be declared on April 22, 2016.\n\nHow to check the KVPY exam results?\n\nVisit the official website of",
+   "int8": "\n\nKVPY exam 2016 is scheduled to be held on April 20, 2016. The results will be declared on April 22, 2016.\n\nKVPY exam 2016 is conducted by the National Testing Agency (NTA) and"
+  },
+  {
+   "prompt": "What is a new business to start with less investment?",
+   "fp32": "\n\nThe new business to start with less investment is a new business to start with less investment.\n\nThe new business to start with less investment is a new business to start with less investment.\n\nThe new business to start with",
+   "int8": "\n\nThe first step in starting a new business is to find a business that you can afford to start.\n\nIf you are looking for a business that you can start with less investment, then you should look at the following:\n"
+  },
+  {
+   "prompt": "What sort of economic impact would there be if Christmas was no more?",
+   "fp32": "\nI don't know, but I'm sure it would be a lot worse than it is now.",
+   "int8": "\nI don't know, but I'm sure it would be a lot less stressful."
+  },
+  {
+   "prompt": "How can I hitchhike through Europe?",
+   "fp32": "\n\nI'm looking for a way to get to Europe. I'm not sure how to do it. I'm not sure where to start. I'm not sure where to go. I'm not sure where to go. I'm",
+   "int8": "\n\nI am a young, single, and very active person. I have a job, a car, and a house. I am looking for a way to get to Europe. I am looking for a way to hitchhike through"
+  },
+  {
+   "prompt": "How can I have a successful long distance relationship?",
+   "fp32": "\n\nI have been in a long distance relationship for about a year now. I have been with my boyfriend for about a year and a half. We have been together for about a year and a half. We have been together for about",
+   "int8": "\n\nI have been in a long distance relationship for about a year and a half. I have been with my boyfriend for about a year and a half. I have been with him for about a year and a half. I have been"
+  },
+  {
+   "prompt": "What is the best way to detect hidden cameras in my home?",
+   "fp32": "\n\nI have a small home security system that I use to monitor my home. I have a small room with a small window and a small door. I have a small window and a small door. I have a small window and a",
+   "int8": "\n\nI have a home security system that is installed in my home. I have a camera that is hidden in the ceiling. I have a camera that is hidden in the wall. I have a camera that is hidden in the ceiling."
+  },
+  {
+   "prompt": "How do you post a question on Quora?",
+   "fp32": "\nI'm not sure, I just posted it.",
+   "int8": "\nYou can't.                                           "
+  },
+  {
+   "prompt": "Where can I get best legal support for property transaction in Sydney?",
+   "fp32": "\n\nI have a property transaction in Sydney. I have a property transaction in Sydney. I have a property transaction in Sydney. I have a property transaction in Sydney. I have a property transaction in Sydney. I have a property transaction in",
+   "int8": "\n\nThe legal support for property transaction in Sydney is not easy to find. There are many legal support services available in Sydney.\n\nThe legal support for property transaction in Sydney is not easy to find. There are many legal support services"
+  },
+  {
+   "prompt": "What do people around the world typically wear to sleep?",
+   "fp32": "\nI wear a t-shirt and a pair of jeans. I don't know if that's a good idea.\nI wear a t-shirt and a pair of jeans. I don't know if that's a good idea.",
+   "int8": "\n\nI have a friend who is a nurse and she says that she wears a lot of different things to sleep. She says that she wears a lot of different things to sleep. She says that she wears a lot of different things to"
+  },
+  {
+   "prompt": "Is there anything good that Arvind Kejriwal has done in Delhi which is in his control till date?",
+   "fp32": "\nHe has been a very good PM. He has been very good in the sense that he has been able to get the government to do things that it has not been able to do. He has been able to get the government to do",
+   "int8": "\nHe has been a very good leader. He has been very good in the governance. He has been very good in the governance. He has been very good in the governance. He has been very good in the governance. He has been"
+  },
+  {
+   "prompt": "Which is the best site for learning python?",
+   "fp32": "\n\nI have been learning python for a few months now and I am trying to learn the basics of it. I have been using the python web framework and I am trying to learn the basics of the python language. I have been using",
+   "int8": "\n\nI have been using python for a while now and I am looking for a good site to learn python on. I have been using the python web framework and I am looking for a good site to learn python on.\n\nI"
+  },
+  {
+   "prompt": "What is the most irritating thing on Quora?",
+   "fp32": "\n\nI have a question about Quora. I have been on Quora for a while and I have been wondering what is the most irritating thing on Quora. I have been on Quora for a while and I have been wondering",
+   "int8": "\n\nI have a question about Quora. I have been on Quora for about a year and have been trying to find out what is the most irritating thing on Quora. I have been trying to find out what is the most"
+  },
+  {
+   "prompt": "Why do we park on driveways and drive on parkways?",
+   "fp32": "\nBecause it's a public park.\nI don't think you understand how parking works.\nI don't think you understand how parking works.\nI don't think you understand how parking works.\nI don't think you understand",
+   "int8": "\nBecause it's a parkway.\nI'm not sure I understand.                                "
+  },
+  {
+   "prompt": "Jim Morrison: What is so great about Jim Morrison?",
+   "fp32": "\nJim Morrison is a man who has been a part of the history of rock and roll for more than 50 years.\nHe is the man who has been a part of the history of rock and roll for more than 50 years.\n",
+   "int8": "\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?"
+  },
+  {
+   "prompt": "Donald Trump says he saw thousands cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?",
+   "fp32": "\n\nThe New York Times reports that Trump said he saw thousands of people cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?\n\nThe New York Times reports that Trump said",
+   "int8": "\nDonald Trump has been accused of being a racist for his comments about the Twin Towers of the World Trade Center.\nThe president has been accused of being a racist for his comments about the Twin Towers of the World Trade Center.\nThe"
+  },
+  {
+   "prompt": "What opinion do IIM students have of Chetan Bhagat?",
+   "fp32": "\n\nI have been a student of IIM since the first year of my studies. I have been a part of the IIM for the last two years. I have been a part of the IIM for the last two years.",
+   "int8": "\n\nI am a student of IIM Bangalore. I am a student of IIM Bangalore. I am a student of IIM Bangalore. I am a student of IIM Bangalore. I am a student of IIM Bangalore. I"
+  },
+  {
+   "prompt": "What are some modern arguments for the electoral college?",
+   "fp32": "\nI think the most popular argument is that it's a system that's been around for a long time and that it's a good thing.\nI think the most popular argument is that it's a system that's been around for a",
+   "int8": "\nThe electoral college is a system of voting that allows the president to nominate a majority of the members of the Electoral College. The president can nominate a majority of the members of the Electoral College, but only if the majority of the members of"
+  },
+  {
+   "prompt": "How did the Mayan Civilisation predict that the world will end in 2012?",
+   "fp32": "\n\nThe Mayan calendar is a very old calendar. It was first used in the early days of the civilization. It was used by the Mayans to predict the end of the world.\n\nThe Mayan calendar is a very",
+   "int8": "\n\nThe Mayan calendar is a very old calendar, and it was used by the Mayan people for a long time. The Mayan calendar was used by the Mayan people for a long time. The Mayan calendar was used"
+  },
+  {
+   "prompt": "How do I become rich?",
+   "fp32": "\n\nI have a question about how to become rich. I have a question about how to become rich. I have a question about how to become rich. I have a question about how to become rich. I have a question about how",
+   "int8": "\n\nI have a question about how to become rich. I have a question about how to become rich. I have a question about how to become rich. I have a question about how to become rich. I have a question about how"
+  },
+  {
+   "prompt": "Who was the most influential artist of the 20th century?",
+   "fp32": "\n\nThe most influential artist of the 20th century was the American composer and pianist John Cage. Cage was a major influence on the music of the 20th century, and his influence is still felt today.\n\nCage was",
+   "int8": "\n\nThe most influential artist of the 20th century was the American artist, John Cage. Cage was born in 1887 in New York City. He was the son of a Jewish immigrant. He was a painter and sculptor. He"
+  },
+  {
+   "prompt": "How do I crack the IBPS PO exam?",
+   "fp32": "\n\nThe IBPS PO exam is a highly competitive exam. The exam is conducted by the National Testing Agency (NTA) and is conducted by the National Testing Agency (NTA). The exam is conducted by the National Testing Agency (",
+   "int8": "\n\nThe IBPS PO exam is a highly competitive exam that is offered by the National Testing Agency (NTA). The exam is conducted by the National Testing Agency (NTA) and is conducted by the National Testing Agency (NTA"
+  },
+  {
+   "prompt": "How do I improve presence of mind?",
+   "fp32": "\n\nI have been trying to improve my presence of mind for a while now. I have been trying to improve my presence of mind for a while now. I have been trying to improve my presence of mind for a while now. I",
+   "int8": "\n\nI have been trying to improve my presence of mind for a while now. I have been trying to improve my presence of mind for a while now. I have been trying to improve my presence of mind for a while now. I"
+  }
+ ],
+ "facebook/opt-1.3b": [
+  {
+   "prompt": "Where can I get a free website?",
+   "fp32": "\n\nI have a website that I want to get a free domain name for. I have a few ideas for a domain name, but I'm not sure which one to go with. I'm not sure if I should just go with",
+   "int8": "\n\nA free website is a website that you can get for free. You can get a free website from a website hosting company. You can also get a free website from a website builder.\n\nWhat is a website hosting company?"
+  },
+  {
+   "prompt": "Is time travel possible through cosmic strings?",
+   "fp32": "\n\nThe answer is yes, but it\u2019s not easy.\n\nThe idea of time travel is a popular one, and it\u2019s easy to see why. It\u2019s a simple concept, and it\ufffd",
+   "int8": "\n\nThe answer is yes, but only if you are talking about the Big Bang.\n\nThe Big Bang is a theory that says that the universe began with a singularity, a point in space and time where nothing existed. The"
+  },
+  {
+   "prompt": "What are reviews for Starting Strength?",
+   "fp32": "\nI've read a few reviews and they all seem to be positive. I'm not sure if I should get it or not.\nI've read a few reviews and they all seem to be positive. I'm not sure if I",
+   "int8": "\nI've read a few reviews and they all seem to be positive. I'm not sure if I should get it or not.\nI've read a few reviews and they all seem to be positive. I'm not sure if I"
+  },
+  {
+   "prompt": "What's the difference between an isle and an island?",
+   "fp32": "\nAn island is a small piece of land that is surrounded by water.  An isle is a small piece of land that is surrounded by water.                 ",
+   "int8": "\nAn island is a small piece of land that is not connected to any other land.  An isle is a small piece of land that is connected to other land.             "
+  },
+  {
+   "prompt": "What are ways to make money online at home?",
+   "fp32": "\n\nThere are many ways to make money online at home. You can sell your products on Amazon, eBay, Etsy, or other online marketplaces. You can also sell your services online. You can also sell your time online.\n",
+   "int8": "\n\nThere are many ways to make money online at home. You can sell your products on Amazon, eBay, Etsy, or other online marketplaces. You can also sell your services on sites like Upwork, Fiverr, and"
+  },
+  {
+   "prompt": "How will abolishing rs.500 and rs.1000 notes reduce corruption and identifying black money?",
+   "fp32": "\n\nThe government has announced that it will abolish Rs.500 and Rs.1000 notes from the country. The government has also announced that it will introduce a new currency note of Rs.500 and Rs.1000. The government has also",
+   "int8": "\n\nThe government has announced that it will abolish Rs.500 and Rs.1000 notes from the country. The government has also announced that it will introduce a new currency note of Rs.500 and Rs.1000. The government has also"
+  },
+  {
+   "prompt": "What is some legit online jobs for me to work at home?",
+   "fp32": "\n\nI am looking for some legit online jobs for me to work at home. I am a college student and I am looking for some work that I can do from home. I am not looking for a full time job, just some",
+   "int8": "\n\nI have a degree in Computer Science and I have been working for a few years now. I have a lot of experience in the field of web development. I have a lot of experience in the field of web development. I have"
+  },
+  {
+   "prompt": "Are there any scientific reasons behind Hindu temples?",
+   "fp32": "\n\nThe Hindu temple is a place of worship for Hindus. It is a place where Hindus can go to pray to their gods and goddesses. The Hindu temple is a place where Hindus can go to pray to their gods and goddesses",
+   "int8": "\n\nThe Hindu temples are built on the basis of the Vedic philosophy. The Vedic philosophy is based on the idea of the creation of the world. The Vedic philosophy is based on the idea of the creation of the world."
+  },
+  {
+   "prompt": "What are the symptoms of being bipolar?",
+   "fp32": "\n\nBipolar disorder is a mental illness that affects the brain and can cause a variety of symptoms.\n\nThe symptoms of bipolar disorder can vary from person to person, but they can include:\n\nDepression\n\nManic",
+   "int8": "\n\nBipolar disorder is a mental illness that affects the brain and nervous system. It is characterized by mood swings, which can be severe and last for weeks or months.\n\nSymptoms of bipolar disorder include:\n\nDepression"
+  },
+  {
+   "prompt": "I used a fake email and phone number for Snapchat and I forgot my password how can I get it back?",
+   "fp32": "\n\nI used a fake email and phone number for Snapchat and I forgot my password how can I get it back?\n\nI used a fake email and phone number for Snapchat and I forgot my password how can I get it back?",
+   "int8": "\n\nI have a fake email and phone number for Snapchat and I forgot my password how can I get it back?\n\nI have a fake email and phone number for Snapchat and I forgot my password how can I get it back?"
+  },
+  {
+   "prompt": "What day in your life did you consider to be the best day ever?",
+   "fp32": "\nI don't know, I guess it was the day I got my first job. I was working at a pizza place and I was making $5.25 an hour. I was so happy. I was so excited. I was",
+   "int8": "\n\nI think it was the day I was born.\n\nWhat is your favorite color?\n\nI like blue.\n\nWhat is your favorite food?\n\nI like chicken.\n\nWhat is your favorite drink?"
+  },
+  {
+   "prompt": "How can I catch my husband cheating?",
+   "fp32": "\n\nI have been married for 10 years and have been with my husband for 7 years. We have a 2 year old son together. I have been cheated on before and I know that I am not the only one. I have been",
+   "int8": "\n\nI have been married for over 10 years and have two children. I have been married for over 10 years and have two children. I have been married for over 10 years and have two children. I have been married for over 10"
+  },
+  {
+   "prompt": "What is the best kitty photo have you ever snapped?",
+   "fp32": "\nI have a few, but I think my favorite is of my cat, who is a rescue, and is a little bit of a diva. She's a little bit of a diva, but she's a sweetheart.",
+   "int8": "\n\nI have a few, but I think the best one is of my cat, who is a very handsome cat. He is a very handsome cat.\n\nWhat is the best kitty photo have you ever snapped?\n\n"
+  },
+  {
+   "prompt": "What should I wear to my college's fresher party?",
+   "fp32": "\n\nI'm going to my college's fresher party on the 19th of September. I'm a bit nervous about what to wear. I'm a bit of a tomboy, and I'm not sure what to wear. I",
+   "int8": "\n\nI'm going to my college's fresher party on Friday. I'm not sure what to wear. I'm a little nervous about it. I'm not sure what to wear. I'm a little nervous about it.\n"
+  },
+  {
+   "prompt": "How can I get a job on Quora?",
+   "fp32": "\n\nI am a college student and I am looking for a job on Quora. I am looking for a job that will help me to get a good job in the future. I am looking for a job that will help me to",
+   "int8": "\n\nQuora is a great place to get a job. You can get a job on Quora by answering questions and providing answers.\n\nYou can also get a job on Quora by answering questions and providing answers.\n\n"
+  },
+  {
+   "prompt": "How do I become a great programmer?",
+   "fp32": "\n\nI'm not sure if this is a serious question or not, but I'll answer it anyway.\n\nI think the answer is to learn to program.\n\nI think the answer is to learn to program.\n\n",
+   "int8": "\n\nI think the answer is to read a lot of books.\n\nI think the answer is to read a lot of books.\n\nI think the answer is to read a lot of books.\n\nI think the answer"
+  },
+  {
+   "prompt": "Which are some best websites for mechanical engineering students?",
+   "fp32": "\nI'm not sure what you mean by \"best\" but I would recommend checking out the following:  * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical Engineering * Mechanical",
+   "int8": "\n\nI am a mechanical engineering student and I am looking for some good websites for mechanical engineering students. I am looking for some good websites for mechanical engineering students. I am looking for some good websites for mechanical engineering students.\n\nI"
+  },
+  {
+   "prompt": "What does it feel like for a women to have sex?",
+   "fp32": "\nIt feels like a lot of pressure.\nI'm not sure if you're joking or not, but I'm going to assume you're joking.\nI'm not joking. I'm not sure if you're joking or not,",
+   "int8": "\nIt feels like a lot of pressure.\nI'm not sure I understand.\nIt feels like a lot of pressure.\nI'm not sure I understand.\nIt feels like a lot of pressure.\nI'm not sure"
+  },
+  {
+   "prompt": "What is the cut-off for KVPY exam( SA stream ) 2016 and when are the results declared?",
+   "fp32": "\n\nKVPY exam 2016 is scheduled to be conducted on May 31, 2016. The exam will be conducted in two shifts. The first shift will be conducted from 10 am to 12 noon and the second shift will be conducted from 2",
+   "int8": "\n\nKVPY exam 2016 is scheduled to be held on April 12, 2016. The cut-off for KVPY exam is set at 80% for the first attempt and 80% for the second attempt. The result will be"
+  },
+  {
+   "prompt": "What is a new business to start with less investment?",
+   "fp32": "\n\nI am a new business owner and I am looking for some advice on how to start a business with less investment. I have a good idea and I am willing to put in the time and effort to make it a success. I",
+   "int8": "\n\nA new business to start with less investment is a business that is not a traditional business. It is a business that is not a business that is a traditional business. It is a business that is not a business that is a traditional"
+  },
+  {
+   "prompt": "What sort of economic impact would there be if Christmas was no more?",
+   "fp32": "\n\nThe answer is that Christmas is a big part of the economy.\n\nThe UK economy is worth \u00a32.5 trillion a year, and Christmas is the biggest single contributor to that.\n\nThe UK economy is worth \u00a3",
+   "int8": "\n\nThe impact would be very small. Christmas is a very small part of the economy. It\u2019s a very small part of the economy.\n\nWhat would happen if Christmas was no more?\n\nChristmas is a very"
+  },
+  {
+   "prompt": "How can I hitchhike through Europe?",
+   "fp32": "\n\nI am a student in the UK and I am looking to hitchhike through Europe. I have a car and I am looking to hitchhike from the UK to France, Germany, Austria, Switzerland, Italy, and Spain",
+   "int8": "\n\nHitchhiking is a great way to get around Europe. You can get a ride from a friend or family member, or you can get a ride from a stranger.\n\nHitchhiking is a great way to"
+  },
+  {
+   "prompt": "How can I have a successful long distance relationship?",
+   "fp32": "\n\nI have been in a long distance relationship for almost a year now. I have been in a relationship for almost a year now. I have been in a relationship for almost a year now.\n\nI have been in a long",
+   "int8": "\n\nThe first step is to be honest with yourself. If you are not honest with yourself, you will not be honest with your partner.\n\nThe second step is to be honest with your partner. If you are not honest with"
+  },
+  {
+   "prompt": "What is the best way to detect hidden cameras in my home?",
+   "fp32": "\n\nA:\n\nQuick Answer\n\nA home security system can be used to detect hidden cameras in a home. A home security system can be used to detect hidden cameras in a home.\n\nKeep Learning\n\nA home",
+   "int8": "\n\nThe best way to detect hidden cameras in your home is to use a camera that is designed to detect hidden cameras.\n\nThe best way to detect hidden cameras in your home is to use a camera that is designed to detect hidden"
+  },
+  {
+   "prompt": "How do you post a question on Quora?",
+   "fp32": "\n\nI am a student of computer science and I am looking for a way to post a question on Quora. I have tried to post a question on Quora but it is not working. I have tried to post a question on",
+   "int8": "\n\nYou can\u2019t.\n\nYou can\u2019t.\n\nYou can\u2019t.\n\nYou can\u2019t.\n\nYou can\u2019t.\n\nYou can\u2019t."
+  },
+  {
+   "prompt": "Where can I get best legal support for property transaction in Sydney?",
+   "fp32": "\n\nProperty transactions are a complex and time-consuming process. It is important to have the right legal support to ensure that you get the best outcome for your property transaction.\n\nWe can help you with all aspects of property transactions,",
+   "int8": "\n\nThe best legal support for property transaction in Sydney is provided by the Law Society of NSW. The Law Society of NSW is the professional body for lawyers in NSW. The Law Society of NSW is the professional body for lawyers in NSW."
+  },
+  {
+   "prompt": "What do people around the world typically wear to sleep?",
+   "fp32": "\nI wear a t-shirt and a pair of sweatpants. I don't have a lot of space in my room so I don't have a lot of room for clothes.",
+   "int8": "\n\nI think it's a little bit of everything. I think it's a little bit of everything. I think it's a little bit of everything. I think it's a little bit of everything.\n\nWhat do you think"
+  },
+  {
+   "prompt": "Is there anything good that Arvind Kejriwal has done in Delhi which is in his control till date?",
+   "fp32": "\nHe has done a lot of good things. He has done a lot of good things. He has done a lot of good things.\nHe has done a lot of good things. He has done a lot of good things.\n",
+   "int8": "\n\nThe AAP government has been in power for over a year now. What has it done in the last one year?\n\nThe AAP government has been in power for over a year now. What has it done in the last one"
+  },
+  {
+   "prompt": "Which is the best site for learning python?",
+   "fp32": "\nI'm not sure what you mean by \"best site for learning python\".                                ",
+   "int8": "\n\nI've been using Python for a while now, and I've been using the Python.org site for a while now.\n\nI've been using Python for a while now, and I've been using the Python.org"
+  },
+  {
+   "prompt": "What is the most irritating thing on Quora?",
+   "fp32": "\n\nI'm not sure if this is a good question, but I'm going to ask it anyway.\n\nI'm not sure if this is a good question, but I'm going to ask it anyway.\n\nI'm",
+   "int8": "\n\nThe most irritating thing on Quora is the question \u201cWhat is the most irritating thing on Quora?\u201d.\n\nThe question is a bit vague, and it is not clear what the most irritating thing is."
+  },
+  {
+   "prompt": "Why do we park on driveways and drive on parkways?",
+   "fp32": "\n\nThe answer is simple. We park on driveways and drive on parkways because we have no other choice.\n\nDriveways are the most common surface for parking in the United States. In fact, driveways are the most",
+   "int8": "\n\nThe answer is simple. We park on driveways and drive on parkways because we can.\n\nWe park on driveways and drive on parkways because we can.\n\nWe park on driveways and drive on park"
+  },
+  {
+   "prompt": "Jim Morrison: What is so great about Jim Morrison?",
+   "fp32": "\n\nJim Morrison was a rock star. He was a rock star who was a drug addict. He was a rock star who was a sex addict. He was a rock star who was a murderer. He was a rock star who was",
+   "int8": "\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?\nJim Morrison: What is so great about Jim Morrison?"
+  },
+  {
+   "prompt": "Donald Trump says he saw thousands cheering in New Jersey when the Twin Towers came down on 9/11. Is this claim likely to be accurate?",
+   "fp32": "\n\nThe president-elect has been accused of making false statements about the attacks on the World Trade Center and the Pentagon.\n\nTrump has repeatedly denied making false statements about the attacks.\n\nVisit Business Insider's homepage for more stories",
+   "int8": "\n\nThe president-elect has made a number of false claims about 9/11, including that he saw thousands of people cheering in New Jersey when the Twin Towers came down.\n\nTrump has made a number of false claims about 9"
+  },
+  {
+   "prompt": "What opinion do IIM students have of Chetan Bhagat?",
+   "fp32": "\n\nIIM-Kharagpur has a strong alumni network in India and abroad. We have a strong alumni network in India and abroad. We have a strong alumni network in India and abroad.\n\nChetan Bhag",
+   "int8": "\n\nIIM-Kharagpur has a very good reputation in the field of management education. We have a very good reputation in the field of management education. We have a very good reputation in the field of management education.\n"
+  },
+  {
+   "prompt": "What are some modern arguments for the electoral college?",
+   "fp32": "\nThe electoral college is a system that allows for a more representative government. It's not perfect, but it's better than the popular vote.\nI'm not sure I understand.  If the popular vote is so much better, why",
+   "int8": "\nI think the argument is that the electoral college is a way to prevent a candidate from winning the popular vote and still winning the election.\nI think the argument is that the electoral college is a way to prevent a candidate from winning the"
+  },
+  {
+   "prompt": "How did the Mayan Civilisation predict that the world will end in 2012?",
+   "fp32": "\n\nThe Mayan calendar predicted that the world would end in 2012.\n\nThe Mayan calendar predicted that the world would end in 2012.\n\nThe Mayan calendar predicted that the world would end in 2012.\n\nThe",
+   "int8": "\n\nThe Mayan Civilisation was a civilization that existed in the Americas from about 1500 to about 1000 BC. It was a society that was based on the belief that the world would end in 2012.\n\nThe Mayans believed that"
+  },
+  {
+   "prompt": "How do I become rich?",
+   "fp32": "\nYou have to be rich.",
+   "int8": "\n\nThe answer is simple. You have to be a good person.\n\nThe best way to become rich is to be a good person.\n\nThe best way to become rich is to be a good person.\n\nThe"
+  },
+  {
+   "prompt": "Who was the most influential artist of the 20th century?",
+   "fp32": "\n\nThe question of who was the most influential artist of the 20th century is a difficult one to answer. There are many artists who have had a profound impact on the world of art, but it is difficult to say who was the",
+   "int8": "\n\nThe most influential artist of the 20th century was Pablo Picasso. Picasso was a great artist, but he was also a great man. He was a great father, a great husband, and a great friend. He was"
+  },
+  {
+   "prompt": "How do I crack the IBPS PO exam?",
+   "fp32": "\n\nThe IBPS PO exam is a competitive exam conducted by the Institute of Banking Personnel Selection (IBPS). The IBPS PO exam is conducted in two phases. The first phase is the preliminary exam and the second phase is the main",
+   "int8": "\n\nThe IBPS PO exam is a computer-based test that is conducted by IBPS. The exam is divided into two parts, the first part is the Prelims and the second part is the Main exam. The IBPS PO"
+  },
+  {
+   "prompt": "How do I improve presence of mind?",
+   "fp32": "\n\nI have a friend who is a very good communicator. She is very good at getting people to do things they don\u2019t want to do. She is very good at getting people to do things they don\u2019t",
+   "int8": "\n\nThe presence of mind is a skill that is learned and practiced. It is a skill that is learned and practiced.\n\nThe presence of mind is a skill that is learned and practiced. It is a skill that is learned and"
+  }
+ ]
+}

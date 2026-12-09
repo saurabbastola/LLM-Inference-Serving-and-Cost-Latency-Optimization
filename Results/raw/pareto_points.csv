@@ -1,0 +1,9 @@
+model,precision,p50_ms,p95_ms,ttfb_ms,tokens_per_s,memory_mb,params_b,name,memory_gb,p99_est_ms,cost_per_1m_tokens,offloaded,pareto
+facebook_opt-1.3b,baseline,1078,1185,1057,58.84,5608,1.32,opt-1.3b,5.477,1232,2.36,False,True
+facebook_opt-1.3b,int8,2837,2961,2097,22.41,1556,1.32,opt-1.3b,1.519,3014,6.198,False,False
+facebook_opt-2.7b,baseline,2074,2192,1587,30.64,1.085e+04,2.65,opt-2.7b,10.6,2243,4.532,False,False
+facebook_opt-2.7b,int8,3627,3865,3190,17.25,2911,2.65,opt-2.7b,2.843,3968,8.052,False,False
+microsoft_phi-2,baseline,2174,2290,2108,28.95,1.067e+04,2.78,phi-2,10.42,2340,4.798,False,False
+microsoft_phi-2,int8,3090,3238,3042,20.39,2986,2.78,phi-2,2.916,3301,6.811,False,False
+mistralai_Mistral-7B-Instruct-v0.2,baseline,8.67e+04,8.712e+04,8.677e+04,0.3918,1.35e+04,7.24,Mistral-7B,13.19,8.73e+04,354.5,True,False
+mistralai_Mistral-7B-Instruct-v0.2,int8,2830,3014,2850,11.88,7528,7.24,Mistral-7B,7.351,3094,11.69,False,False

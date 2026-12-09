@@ -73,8 +73,8 @@ def plot_ecdf(df: pd.DataFrame) -> None:
         ax.set(title=f"{c} concurrent client{'s' if c > 1 else ''}", xlabel="end-to-end latency (s, log)")
     axes[0].set_ylabel("fraction of requests ≤ x")
     axes[0].annotate("p99", (axes[0].get_xlim()[0], 0.99), xytext=(3, -11), textcoords="offset points", fontsize=8, color=INK2)
-    axes[-1].legend(loc="lower right")
-    fig.suptitle("Latency ECDF by regime and load", x=0.01, ha="left", fontweight="bold")
+    axes[0].legend(loc="center left", bbox_to_anchor=(0.02, 0.45))
+    fig.suptitle("Latency ECDF by regime and load", x=0.01, y=1.06, ha="left", fontweight="bold")
     save(fig, "latency_ecdf.png")
 
 
@@ -96,6 +96,7 @@ def plot_violin(df: pd.DataFrame, s: pd.DataFrame) -> None:
                 ax.plot(pos, np.log10(row[q] / 1000), mk, color=INK, ms=12 if q == "p50_ms" else 7, mew=2 if q == "p50_ms" else 1.2)
     ax.set_xticks(range(len(concs)), [f"{c} client{'s' if c > 1 else ''}" for c in concs])
     ticks = [0.01, 0.03, 0.1, 0.3, 1, 3, 10]
+    ax.set_ylim(np.log10(0.008), np.log10(20))
     ax.set_yticks(np.log10(ticks), [f"{t:g}" for t in ticks])
     ax.set_ylabel("latency (s, log)")
     ax.grid(axis="x", visible=False)
@@ -103,7 +104,7 @@ def plot_violin(df: pd.DataFrame, s: pd.DataFrame) -> None:
         ax.plot([], [], "s", color=COLORS[regime], ms=9, label=LABELS[regime])
     ax.plot([], [], "_", color=INK, ms=10, mew=2, label="ticks: p50 (wide), p95, p99")
     ax.legend(loc="upper left", ncol=4)
-    ax.set_title("Latency distribution per regime: queueing widens the tail as clients increase")
+    ax.set_title("Latency per regime: without batching, queueing shifts the whole distribution up with load")
     save(fig, "latency_violin.png")
 
 
