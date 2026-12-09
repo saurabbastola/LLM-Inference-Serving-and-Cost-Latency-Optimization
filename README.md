@@ -35,13 +35,27 @@ GPU. Main findings:
    model that fits in FP32, and 30× faster for the one that doesn't (Mistral-7B).
 3. **Perplexity understates how much quantization changes outputs.** WikiText-2
    perplexity rises only 1.7–5.1%, yet greedy INT8 outputs match FP32 exactly
-   only 5–7.5% of the time (ROUGE-L 0.37–0.52).
+   only 5–7.5% of the time (ROUGE-L 0.36–0.52).
 4. **Semantic caching has a hard accuracy ceiling on real paraphrase data.** With
    bge-base embeddings (ROC AUC 0.86), keeping wrong answers at or below 10% of
    hits needs t ≥ 0.96, and at that threshold the cache catches only 18% of
    true duplicates. A hit costs 13 ms against about 430 ms for generation, but
    with hit rates below 50% the cache improves mean latency and throughput, not
    p50 or p99.
+
+📄 **Poster:** [`report.pdf`](report.pdf), a one-page summary of the study (48×36 in), built from the result files by `analysis/make_poster.py`.
+
+## Results at a glance
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Q1. How does load shape latency on a plain Transformers server? | It shifts the whole distribution: p50 0.43 → 1.71 → 3.22 s at 1/4/8 clients. Throughput stays at ~2.5 req/s; the added time is queueing | E1, 1,800 requests |
+| Q2a. Does INT8 make inference faster? | On CPU yes, more for bigger models (1.01× → 1.70×). On GPU with bitsandbytes no: 1.4–2.6× slower unless it is what lets the model fit (Mistral-7B: 30× faster) | E1, E2, earlier GPU runs |
+| Q2b. What does INT8 cost in quality? | Little by perplexity (+1.7% to +5.1%), a lot by output agreement (5–7.5% exact match with FP32) | E2, 3 models × 40 prompts |
+| Q3. How safe is a semantic cache? | To keep wrong answers ≤ 10% of hits you need t ≥ 0.96, which catches 18% of duplicates | E3, 2,000 labelled pairs |
+| Q4. Which precision is cheapest under a p99 SLA? | FP32 for every model that fits in GPU memory; INT8 only for the model that doesn't | E4 |
+
+![Poster preview](Results/figures/poster_preview.png)
 
 ## System architecture
 
@@ -159,6 +173,24 @@ All latencies in ms, measured at the client. Raw data: `Results/raw/load_*.json`
   extra ~12 ms for the embedding lookup, so at 1 client p50 is slightly *worse*
   than the baseline. The benefit is in the mean (−10% to −13%) and in
   throughput (+11% to +15%), since hits free up model time.
+- **Statistical tests vs FP32 at the same load** (`Results/raw/latency_tests.csv`):
+
+  | Regime | Clients | Δ p50 [95% CI] | Δ mean [95% CI] | Cliff's δ | Mann–Whitney p |
+  |---|---|---|---|---|---|
+  | INT8 | 1 | −59 ms [−60, −57] | −47 ms [−59, −33] | −0.72 | 9e-36 |
+  | INT8 | 4 | −198 ms [−211, −151] | −144 ms [−176, −112] | −0.57 | 4e-23 |
+  | INT8 | 8 | −287 ms [−335, −243] | −291 ms [−364, −221] | −0.65 | 2e-29 |
+  | Semantic cache | 1 | +10 ms [+8, +12] | −40 ms [−63, −16] | +0.24 | 2e-5 |
+  | Semantic cache | 4 | −106 ms [−139, −1] | −216 ms [−300, −138] | −0.20 | 7e-4 |
+  | Semantic cache | 8 | +4 ms [−57, +40] | −363 ms [−537, −208] | −0.03 | 0.57 |
+
+  INT8's speedup is significant with a large effect at every load. The cache
+  always lowers the mean (its CI excludes 0), but its median effect is small,
+  even slightly negative at 1 client, and not significant at 8 clients. This
+  is the "mean, not median" pattern above stated formally. Caveat: requests
+  in a closed-loop run are not independent (they share the queue), so the
+  p-values are optimistic. The bootstrap CIs and effect sizes are the more
+  reliable read.
 - **The lognormal estimate of p99 from p50 and p95 lands within −7% to +2% of
   the measured p99** across all nine cells. That is the justification for
   using it on the RTX 3080 data in E4.
@@ -171,7 +203,7 @@ All latencies in ms, measured at the client. Raw data: `Results/raw/load_*.json`
 |---|---|---|---|---|---|---|---|
 | opt-125m | 501 → 285 MB (−43%) | 177 → 178 | 1.01× | 41.9 → 44.1 (+5.1%) | 0.52 (0.22) | 0.81 (0.62) | 7.5% |
 | opt-350m | 1325 → 442 MB (−67%) | 72 → 78 | 1.09× | 33.4 → 33.9 (+1.7%) | 0.46 (0.12) | 0.80 (0.60) | 7.5% |
-| opt-1.3b | 5263 → 1743 MB (−67%) | 21 → 36 | 1.70× | 21.7 → 22.6 (+4.3%) | 0.37 (0.14) | 0.77 (0.53) | 5.0% |
+| opt-1.3b | 5263 → 1743 MB (−67%) | 21 → 36 | 1.70× | 21.7 → 22.6 (+4.3%) | 0.36 (0.14) | 0.77 (0.53) | 5.0% |
 
 - **Memory**: dynamic INT8 quantizes only `nn.Linear` weights. Embeddings
   stay FP32, which is why opt-125m (large embedding share) saves only 43%.
@@ -319,6 +351,61 @@ Cheapest precision per model that meets a p99 SLA:
   batching (vLLM, TGI) GPU cost per token drops by an order of magnitude or
   more, and the ranking between precisions may change.
 
+## Discussion
+
+**Where the latency goes.** In E1, the per-request compute of a 350M model is
+about 0.4 s, and everything else at higher load is waiting. This is the
+single biggest effect in the study: going from 1 to 8 clients costs more p99
+latency (+3.0 s) than any optimization saves (INT8: −0.46 s at 8 clients).
+A serving stack without batching is capacity-bound, so the first lever is
+batching or more replicas, not a faster kernel. The HPA manifests in
+`kubernetes/` address exactly this, but they were not part of the measured runs.
+
+**Why INT8 behaves so differently across setups.** Decoding one token reads
+every weight once, so it is bound by memory bandwidth. Reading a quarter of the
+bytes helps more the larger the model is, which is the CPU trend in E2
+(1.01× → 1.70×). bitsandbytes' LLM.int8() on GPU adds mixed-precision
+decomposition for outlier features, a fixed overhead that dominates at batch
+size 1. That's why its latency is flat at ~3 s across 1.3B–7B. The practical rule:
+quantize to fit a model (or to free memory for a larger batch), and measure
+before assuming it speeds anything up.
+
+**Perplexity is not the right acceptance test.** A +4% perplexity change sounds
+harmless, but greedy decoding amplifies small logit changes: once one token
+differs, the rest of the text follows a different path. For anything that
+compares outputs against a stored reference (regression tests, cached
+evaluations, a semantic cache filled by the FP32 model), the relevant metric
+is agreement with the reference model or task accuracy, not perplexity.
+
+**The cache trade-off is set by the data, not the embedder alone.** QQP's
+negatives are hard: two questions on the same topic that ask different
+things. On such data, any threshold that catches most duplicates also serves
+wrong answers. E1's workload had easy negatives and showed zero false hits at
+t = 0.90, while E3 says 15% of hits at that threshold would be wrong on
+realistic traffic. Tuning a cache on an easy workload gives a misleading result.
+
+**How far the cost numbers go.** The E4 costs are batch-1, single-stream numbers
+from 5 prompts. They are good for ranking precisions per model on one GPU.
+Absolute dollar values would be several times lower with continuous batching.
+
+## Future work
+
+1. **Batching.** Repeat E1 with continuous batching (vLLM, TGI) on a GPU and compare
+   the latency-vs-load curve and cost per token at realistic batch sizes.
+2. **Better baselines and quantizers.** Run real FP16/BF16 baselines and weight-only
+   methods (GPTQ, AWQ, 4-bit NF4) on 7B–13B models, on the same hardware.
+3. **Task-level fidelity.** Measure accuracy on MMLU, GSM8K, or a human/LLM-judge preference
+   set, alongside agreement with the FP32 model.
+4. **Harder workloads.** Variable-length outputs and open-loop Poisson arrivals to stress
+   the tail, with queueing models (M/G/1, M/G/c) fitted to the measured data.
+5. **Safer caching.** Add a verification step on hits (cross-encoder or LLM judge),
+   evaluate on PAWS-style adversarial paraphrases, and study false-hit rate as the
+   cache grows, using approximate nearest-neighbour search.
+6. **Autoscaling.** Run the HPA on custom metrics (queue depth, tokens/s) on a GPU cluster
+   and measure p99 under bursty load against replica cost.
+7. **Repeated runs.** Re-run E4 with per-request logging and several seeds, so its p99 is
+   measured rather than estimated and differences come with confidence intervals.
+
 ## Reproducing
 
 ```bash
@@ -336,6 +423,7 @@ python analysis/cache_sensitivity.py       # E3 (~1 min)
 python analysis/pareto_scaling.py          # E4 (reads Results/multi_model_comparison_report.txt)
 
 jupyter nbconvert --to notebook --execute --inplace analysis/inference_tradeoff_study.ipynb
+python analysis/make_poster.py             # report.pdf
 pytest
 ```
 
@@ -365,7 +453,8 @@ kubectl apply -f kubernetes/
 ## Repository layout
 
 ```text
-analysis/     the four analysis scripts, data prep, the notebook, tests
+analysis/     the four analysis scripts, data prep, poster builder, the notebook, tests
+report.pdf    one-page research poster of the study
 benchmarks/   GPU benchmark runners, CPU model loader, async load tester
 serving/      FastAPI model server used for the measurements
 engine/       semantic cache, vLLM server + exact-match cache + metrics (GPU path)
