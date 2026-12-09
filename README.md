@@ -217,6 +217,66 @@ Brackets are bootstrap 95% CIs. One lookup (embedding a query) costs 11.5 ms on 
   never false-hit at t = 0.90. QQP's hard negatives are the realistic case.
   Picking the threshold from an easy workload would underestimate the error.
 
+### Earlier GPU runs: four models on a laptop RTX 3080 (Nov 2024)
+
+These are the original measurements, copied unchanged from
+`Results/multi_model_comparison_report.txt` and `Results/comparison_report.txt`.
+They were not re-run for this study. Setup: HF Transformers, batch 1, 5 prompts
+(`data/prompts.jsonl`), sampling (T = 0.7, top-p 0.95), 64 new tokens (32 for
+Mistral-7B). Baseline = default dtype, which is FP32 (see the notes under Methodology); INT8 =
+bitsandbytes. E4 below derives cost and p99 from these numbers.
+
+**FP32 vs INT8 across model sizes**
+
+| Model | Params | Precision | p50 latency | p95 latency | Avg TTFB¹ | Tokens/s | Peak GPU memory |
+|---|---|---|---|---|---|---|---|
+| facebook/opt-1.3b | 1.3B | FP32 | 1,078 ms | 1,185 ms | 1,057 ms | 58.84 | 5,608 MB |
+| | | INT8 | 2,837 ms | 2,961 ms | 2,097 ms | 22.41 | 1,556 MB |
+| facebook/opt-2.7b | 2.7B | FP32 | 2,074 ms | 2,192 ms | 1,587 ms | 30.65 | 10,852 MB |
+| | | INT8 | 3,627 ms | 3,865 ms | 3,190 ms | 17.25 | 2,911 MB |
+| microsoft/phi-2 | 2.7B | FP32 | 2,174 ms | 2,290 ms | 2,108 ms | 28.95 | 10,665 MB |
+| | | INT8 | 3,090 ms | 3,238 ms | 3,042 ms | 20.39 | 2,986 MB |
+| mistralai/Mistral-7B-Instruct-v0.2 | 7.2B | FP32² | 86,696 ms | 87,124 ms | 86,772 ms | 0.39 | 13,502 MB |
+| | | INT8 | 2,830 ms | 3,014 ms | 2,850 ms | 11.88 | 7,528 MB |
+
+**Effect of INT8 relative to FP32**
+
+| Model | Memory | p50 latency | Throughput |
+|---|---|---|---|
+| opt-1.3b | −72.3% | +163.2% | −61.9% |
+| opt-2.7b | −73.2% | +74.9% | −43.7% |
+| phi-2 | −72.0% | +42.1% | −29.6% |
+| Mistral-7B | −44.2% | −96.7% | +2,931.9% |
+
+**opt-1.3b, separate single-model run, including the exact-match cache**
+
+| Configuration | p50 latency | p95 latency | Avg TTFB¹ | Tokens/s | Peak GPU memory |
+|---|---|---|---|---|---|
+| FP32 baseline | 1,078 ms | 1,337 ms | 991 ms | 57.29 | 5,608 MB |
+| INT8 | 2,802 ms | 2,934 ms | 2,450 ms | 22.83 | 1,556 MB |
+| Exact-match cache, cold | 1,079 ms | 1,188 ms | 1,106 ms | 58.72 | 5,608 MB |
+| Exact-match cache, warm | 1,078 ms | 1,180 ms | 919 ms | 58.63 | 5,608 MB |
+
+¹ TTFB was not streamed. The runner times each whole generation, so "TTFB"
+is close to the full latency.
+² Did not fit on the GPU and was partly offloaded to CPU, which is why it is so slow.
+
+What these runs show:
+
+- INT8 consistently cuts GPU memory by about 72% against the FP32 baseline
+  for the three models that fit. That is close to the 75% expected going from
+  4 bytes to 1 byte per weight.
+- For models that fit, bitsandbytes INT8 is slower. The penalty shrinks as
+  models grow (+163% at opt-1.3b, +42% at phi-2) because INT8 latency stays at
+  about 3 s whatever the size, while FP32 latency grows with size.
+- For Mistral-7B, INT8 is what makes the model usable on this GPU: 7.5 GB
+  instead of partial CPU offload, and 30× faster.
+- The "warm" cache run did not speed anything up: p50 matched the baseline. The
+  cache only hits on an identical prompt it has already seen. The runner's
+  in-process cache starts empty in each run, so a warm run needs the Redis
+  backend (`--redis-url`), and these numbers suggest it was not connected.
+  E1 above measures caching properly.
+
 ### E4: Cost vs tail latency and scaling (laptop RTX 3080, 16 GB)
 
 ![Pareto and scaling](Results/figures/pareto_scaling.png)
