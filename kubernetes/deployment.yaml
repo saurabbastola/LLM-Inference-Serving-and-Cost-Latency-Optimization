@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-inference-api
+  labels:
+    app: llm-inference-api
+    component: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: llm-inference-api
+  template:
+    metadata:
+      labels:
+        app: llm-inference-api
+        component: api
+    spec:
+      containers:
+      - name: api
+        image: llm-inference-api:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        env:
+        - name: MODEL_NAME
+          value: "facebook/opt-1.3b"
+        - name: GPU_INSTANCE_TYPE
+          value: "rtx_3080"
+        - name: PYTHONPATH
+          value: "/app"
+        - name: PYTHONUNBUFFERED
+          value: "1"
+        resources:
+          requests:
+            memory: "2Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        volumeMounts:
+        - name: model-cache
+          mountPath: /root/.cache/huggingface
+      volumes:
+      - name: model-cache
+        emptyDir: {}
+      # Optional: Use persistent volume for model cache
+      # - name: model-cache
+      #   persistentVolumeClaim:
+      #     claimName: model-cache-pvc
+

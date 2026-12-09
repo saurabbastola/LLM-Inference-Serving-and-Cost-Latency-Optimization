@@ -1,0 +1,27 @@
+[
+  {
+    "id": "p1",
+    "prompt": "Summarize the following text about large language models and their applications in two sentences.",
+    "output": "\n\nThe following text describes a large language model that is used to predict the probability of a candidate for a specific event based on the history of the event. It is used in a variety of applications including event detection and decision making in financial markets, data mining, social networks, and image classification."
+  },
+  {
+    "id": "p2",
+    "prompt": "Explain quantization in simple terms and give one trade-off.",
+    "output": "\n\nWhat is quantization?\n\nQuantization is the process of adding a step (or several steps) to the frequency domain of a frequency response. The frequency response of an amplifier is a function of the amplifier’s gain and the input impedance of the amplifier. Quantization is the process of adding a"
+  },
+  {
+    "id": "p3",
+    "prompt": "Write a short Python function that reverses a string and include a docstring.",
+    "output": "\nThe docstring is part of the string, so it's not exactly a function.  I'm trying to use the reverse function to tell me what the string is, rather than just reverse the whole thing.\nThen it's a string operation.\nIt's not a string operation, it's an \"insert"
+  },
+  {
+    "id": "p4",
+    "prompt": "List three ways to reduce LLM inference latency and why each helps.",
+    "output": "\n\nLLM inference is becoming an increasingly important part of machine learning. It has become possible to perform many machine learning tasks with high performance.\n\nThe main challenge in LLM inference is that the training and testing data can be distributed across a large number of clusters, and the training data can be distributed across many"
+  },
+  {
+    "id": "p5",
+    "prompt": "Translate to Spanish: 'Optimizing inference reduces cloud costs and improves user experience.'",
+    "output": "\nOr, more importantly, \"Optimizing inference reduces cloud costs and improves user experience.\""
+  }
+]

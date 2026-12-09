@@ -1,0 +1,43 @@
+# Prometheus configuration example for LLM Inference API
+# Copy this to your Prometheus config directory
+
+global:
+  scrape_interval: 10s      # How often to scrape metrics
+  evaluation_interval: 10s  # How often to evaluate rules
+  external_labels:
+    cluster: 'llm-inference'
+    environment: 'production'
+
+# Prometheus itself
+scrape_configs:
+  # LLM Inference API metrics
+  - job_name: 'llm-inference-api'
+    scrape_interval: 10s
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['localhost:8000']  # Update with your API host:port
+        labels:
+          service: 'llm-api'
+          instance: 'api-1'
+
+  # Optional: Add more API instances if running multiple
+  # - job_name: 'llm-inference-api-2'
+  #   scrape_interval: 10s
+  #   metrics_path: '/metrics'
+  #   static_configs:
+  #     - targets: ['localhost:8001']
+  #       labels:
+  #         service: 'llm-api'
+  #         instance: 'api-2'
+
+# Optional: Alerting rules
+# rule_files:
+#   - "alerts.yml"
+
+# Optional: Alertmanager configuration
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets:
+#           - alertmanager:9093
+

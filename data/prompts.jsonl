@@ -1,0 +1,5 @@
+{"id": "p1", "prompt": "Summarize the following text about large language models and their applications in two sentences."}
+{"id": "p2", "prompt": "Explain quantization in simple terms and give one trade-off."}
+{"id": "p3", "prompt": "Write a short Python function that reverses a string and include a docstring."}
+{"id": "p4", "prompt": "List three ways to reduce LLM inference latency and why each helps."}
+{"id": "p5", "prompt": "Translate to Spanish: 'Optimizing inference reduces cloud costs and improves user experience.'"}

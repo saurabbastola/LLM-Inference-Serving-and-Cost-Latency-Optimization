@@ -1,0 +1,27 @@
+[
+  {
+    "id": "p1",
+    "prompt": "Summarize the following text about large language models and their applications in two sentences.",
+    "output": "\n\nWhat are large language models and how do they work?\n\nLarge language models (LLMs) are a type of deep learning model that is used for large-scale classification, regression, and clustering. They are also sometimes used for deep learning in other domains, such as vision, speech, or natural"
+  },
+  {
+    "id": "p2",
+    "prompt": "Explain quantization in simple terms and give one trade-off.",
+    "output": "\nI feel like this is a pretty simple thing to explain, but I've never been able to explain it. I can explain what it is, but I can't explain why it is necessary."
+  },
+  {
+    "id": "p3",
+    "prompt": "Write a short Python function that reverses a string and include a docstring.",
+    "output": "   You'll be surprised at how much you can learn in a few hours, and you'll know how to write documentation for your code.\nIt's not really a language issue, but rather a question of how to ask for the docstring.\nI meant the code itself. The docs should come with it"
+  },
+  {
+    "id": "p4",
+    "prompt": "List three ways to reduce LLM inference latency and why each helps.",
+    "output": "\n\nLets start with the obvious: you should only have one LLM in your stack. If you are a network stack, you may only have one, but if you are a runtime stack, you may have several.\n\nThe reason for this is that LLMs are expensive, and we only want to"
+  },
+  {
+    "id": "p5",
+    "prompt": "Translate to Spanish: 'Optimizing inference reduces cloud costs and improves user experience.'",
+    "output": "\nThis is actually a pretty common thing in the industry, it's called the \"cloud-first\" strategy."
+  }
+]

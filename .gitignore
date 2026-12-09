@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model cache (too large for git)
+.cache/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.onnx
+
+# Results (keep structure, exclude large JSON if needed)
+# Uncomment if you want to exclude raw results
+# out/*.json
+# Results/raw_results/
+
+# Temporary files
+*.tmp
+*.log
+*.zip
+*.tar.gz
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables
+.env
+.env.local
+

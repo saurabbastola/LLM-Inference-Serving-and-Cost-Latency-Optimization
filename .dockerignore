@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Output files
+out/
+*.json
+*.jsonl
+
+# Model weights (too large for Docker)
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+hf_cache/
+offload_folder/
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Results and reports
+Results/
+PITCH/
+
+# Scripts (not needed in container)
+scripts/
+
+# USB transfer files
+*.zip
+*.tar.gz
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+
