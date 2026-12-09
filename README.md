@@ -109,8 +109,11 @@ called this baseline FP16; they were wrong.
 - **Cache**: hit rate $P(s \ge t)$, false-hit rate $P(y=0 \mid s \ge t)$
   (hits that return another question's answer), duplicate recall
   $P(s \ge t \mid y=1)$, ROC AUC.
-- **Cost**: $C = \dfrac{\text{GPU \$/h}}{\text{tokens/s} \times 3600} \times 10^6$
-  per 1M generated tokens, single stream, using the $0.50/h RTX 3080 rate from
+- **Cost** per 1M generated tokens:
+
+  $$C = \frac{\text{GPU price (USD/h)}}{\text{tokens/s} \times 3600} \times 10^6$$
+
+  single stream, using the USD 0.50/h RTX 3080 rate from
   `dashboard/cost_calculator.py`. Batching would lower all of these.
 - **p99 for E4**: those runs only kept p50 and p95, so p99 is extrapolated by
   fitting a lognormal to the two quantiles:
@@ -218,7 +221,7 @@ Brackets are bootstrap 95% CIs. One lookup (embedding a query) costs 11.5 ms on 
 
 ![Pareto and scaling](Results/figures/pareto_scaling.png)
 
-| Model | Precision | p50 | p95 | p99 (est.) | Tokens/s | Peak memory | $ / 1M tokens |
+| Model | Precision | p50 | p95 | p99 (est.) | Tokens/s | Peak memory | USD / 1M tokens |
 |---|---|---|---|---|---|---|---|
 | opt-1.3b | FP32 | 1.08 s | 1.18 s | 1.23 s | 58.8 | 5.5 GiB | 2.36 |
 | opt-1.3b | INT8 | 2.84 s | 2.96 s | 3.01 s | 22.4 | 1.5 GiB | 6.20 |
@@ -250,8 +253,8 @@ Cheapest precision per model that meets a p99 SLA:
   question is which precision to use once a model size is chosen for quality.
   For models that fit in FP32 the answer is FP32: INT8 costs 40–160% more per
   token. INT8 pays off only when it is the difference between fitting
-  and not fitting: FP32 Mistral-7B costs $354 per 1M tokens with CPU offload,
-  INT8 $11.69, a 30× gap.
+  and not fitting: FP32 Mistral-7B costs USD 354 per 1M tokens with CPU offload,
+  INT8 USD 11.69, a 30× gap.
 - These are single-stream, batch-1 costs from one run of 5 prompts. With
   batching (vLLM, TGI) GPU cost per token drops by an order of magnitude or
   more, and the ranking between precisions may change.
